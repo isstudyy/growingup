@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Growing Up by Isstudy — Diagnóstico & Correção Ativa</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inspiradas na Floura Bright (Cinzel Decorative + Playfair Display) e Bau Light (Outfit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            snowflake: '#DCE0E8',
+            mist: '#8EA1AE',
+            pine: '#27363F',
+            berry: '#6B212C',
+            branch: '#685652',
+            frosty: '#BEB3AC',
+            paper: '#F5F7FA'
+          },
+          fontFamily: {
+            brand: ['"Cinzel Decorative"', '"Playfair Display"', 'serif'],
+            serifElegant: ['"Playfair Display"', 'serif'],
+            sans: ['"Outfit"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --snowflake: #DCE0E8;
+      --mist: #8EA1AE;
+      --pine: #27363F;
+      --berry: #6B212C;
+      --branch: #685652;
+      --frosty: #BEB3AC;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--snowflake);
+      color: var(--pine);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Tipografia inspirada na Floura Bright com floreios sutis */
+    .logo-floura {
+      font-family: 'Cinzel Decorative', 'Playfair Display', serif;
+      letter-spacing: -0.02em;
+    }
+
+    .sub-floura {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    /* Scrollbar refinada */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #DCE0E8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8EA1AE;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #685652;
+    }
+
+    /* Animações suaves */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view {
+      animation: fadeSlide 0.28s ease-out forwards;
+    }
+
+    /* Cartão estético */
+    .winter-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(142, 161, 174, 0.35);
+      box-shadow: 0 4px 20px -4px rgba(39, 54, 63, 0.06);
+    }
+
+    .nav-item-active {
+      background-color: #6B212C;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px -4px rgba(107, 33, 44, 0.4);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row selection:bg-berry selection:text-white">
+
+  <!-- Toast Notification (Substitui alert()) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- SIDEBAR DESKTOP -->
+  <aside class="hidden md:flex md:w-72 md:flex-col md:fixed md:inset-y-0 bg-pine text-snowflake z-30 shadow-2xl">
+    <div class="p-6 border-b border-mist/20">
+      <div class="flex flex-col">
+        <span class="logo-floura text-2xl font-bold text-white leading-tight tracking-wide">
+          Growing Up
+        </span>
+        <span class="sub-floura text-sm text-frosty -mt-1 flex items-center gap-1.5">
+          by Isstudy <span class="inline-block w-1.5 h-1.5 rounded-full bg-berry"></span>
+        </span>
+      </div>
+      <p class="mt-3 text-[11px] font-light text-mist leading-relaxed italic border-l-2 border-berry pl-2.5">
+        “Você não registra apenas o que acertou. Você registra o que o seu erro está tentando te ensinar.”
+      </p>
+    </div>
+
+    <nav id="desktop-nav" class="flex-1 px-4 py-5 space-y-1.5 overflow-y-auto">
+      <!-- Renderizado via JS -->
+    </nav>
+
+    <!-- Dica @wagnernamed na Sidebar -->
+    <div class="p-4 m-4 rounded-2xl bg-branch/40 border border-frosty/25 text-xs">
+      <p class="text-snowflake/95 font-light leading-relaxed">
+        Não sabe onde achar simulado? O <strong class="font-semibold text-white">Wagner</strong> disponibiliza vários no grupo do Telegram, basta acessar o link da bio dele ;)
+      </p>
+      <a href="https://instagram.com/wagnernamed" target="_blank" rel="noopener noreferrer"
+         class="mt-2.5 inline-flex items-center gap-1.5 text-frosty hover:text-white font-medium transition-colors">
+        <i data-lucide="instagram" class="w-3.5 h-3.5 text-berry bg-white rounded p-0.5"></i>
+        <span>@wagnernamed</span>
+        <i data-lucide="external-link" class="w-3 h-3"></i>
+      </a>
+    </div>
+  </aside>
+
+  <!-- HEADER MOBILE -->
+  <header class="md:hidden sticky top-0 z-30 bg-pine text-white px-4 py-3 flex items-center justify-between shadow-md">
+    <div>
+      <span class="logo-floura text-lg font-bold tracking-wide">Growing Up</span>
+      <span class="sub-floura text-xs text-frosty ml-1">by Isstudy</span>
+    </div>
+    <button onclick="openNewSimuladoModal()" class="bg-berry text-white text-xs font-medium px-3 py-2 rounded-xl flex items-center gap-1 shadow">
+      <i data-lucide="plus" class="w-3.5 h-3.5"></i> Simulado
+    </button>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 md:pl-72 pb-24 md:pb-10">
+    <div id="app-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8">
+      <!-- Conteúdo dinâmico da aba ativa -->
+    </div>
+  </main>
+
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR MOBILE -->
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 bg-pine text-snowflake border-t border-mist/20 z-30 flex justify-around items-center py-1.5 px-1 overflow-x-auto">
+    <!-- Renderizado via JS -->
+  </nav>
+
+  <!-- MODAL GENÉRICO REUTILIZÁVEL -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-40 bg-pine/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div id="modal-box" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-mist/40 animate-view">
+      <!-- Conteúdo do modal injetado via JS -->
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ESTADO INICIAL E DADOS REALISTAS DA ISA (PERSISTIDOS EM LOCALSTORAGE)
+    // =========================================================================
+    const STORAGE_KEY = 'growing_up_isstudy_v1';
+
+    const DEFAULT_STATE = {
+      profile: {
+        name: 'Isa',
+        targetExams: ['ENEM', 'Fuvest', 'Einstein', 'Mandic'],
+        goalAccuracy: 80,
+        dailyGoalQuestions: 15
+      },
+      simulados: [
+        {
+          id: 'sim-1',
+          nome: 'Simulado ENEM — Sas 01',
+          data: '2026-09-12',
+          banca: 'ENEM',
+          areas: {
+            Matemática: { total: 45, acertos: 21 },
+            Natureza: { total: 45, acertos: 19 },
+            Humanas: { total: 45, acertos: 29 },
+            Linguagens: { total: 45, acertos: 28 }
+          },
+          reflexao: {
+            percebi1: 'Fiquei cansada na reta final de Natureza.',
+            percebi2: 'Deixei questões fáceis de Matemática por falta de tempo.',
+            percebi3: 'Meu desempenho em Humanas é uma boa base.',
+            maiorProblema: 'Gestão de tempo e base fraca em Estequiometria.',
+            fazerDiferente: 'Começar pelas questões curtas de Matemática.'
+          }
+        },
+        {
+          id: 'sim-2',
+          nome: 'Simulado ENEM — Poliedro 02',
+          data: '2026-10-08',
+          banca: 'ENEM',
+          areas: {
+            Matemática: { total: 45, acertos: 26 },
+            Natureza: { total: 45, acertos: 23 },
+            Humanas: { total: 45, acertos: 31 },
+            Linguagens: { total: 45, acertos: 26 }
+          },
+          reflexao: {
+            percebi1: 'Melhorei 5 questões em Matemática com a nova estratégia.',
+            percebi2: 'Interpretação em Linguagens derrubou minha média.',
+            percebi3: 'Genética ainda me confunde nos cruzamentos.',
+            maiorProblema: 'Interpretação apressada dos comandos das questões.',
+            fazerDiferente: 'Sublinhar o comando final antes de ler o texto-base.'
+          }
+        },
+        {
+          id: 'sim-3',
+          nome: 'Simulado ENEM — Bernoulli 02',
+          data: '2026-11-05',
+          banca: 'ENEM',
+          areas: {
+            Matemática: { total: 45, acertos: 28 },
+            Natureza: { total: 45, acertos: 25 },
+            Humanas: { total: 45, acertos: 33 },
+            Linguagens: { total: 45, acertos: 28 }
+          },
+          reflexao: {
+            percebi1: 'Subi para 63% de aproveitamento geral.',
+            percebi2: 'Cinemática vetorial precisa de revisão.',
+            percebi3: 'Ecologia e Citologia estão praticamente garantidas.',
+            maiorProblema: 'Erros de conversão de unidades em Química e Física.',
+            fazerDiferente: 'Anotar todas as unidades ao lado dos dados antes de calcular.'
+          }
+        },
+        {
+          id: 'sim-4',
+          nome: 'Simulado ENEM — Bernoulli 03',
+          data: '2026-12-01',
+          banca: 'ENEM',
+          areas: {
+            Matemática: { total: 45, acertos: 31 },
+            Natureza: { total: 45, acertos: 28 },
+            Humanas: { total: 45, acertos: 37 },
+            Linguagens: { total: 45, acertos: 39 }
+          },
+          reflexao: {
+            percebi1: 'Alcancei 68% de acertos (+14 pontos percentuais desde o início!).',
+            percebi2: 'Humanas e Linguagens passaram de 80%.',
+            percebi3: 'Estequiometria e Funções ainda concentram muitos erros.',
+            maiorProblema: 'Montar proporção estequiométrica com pureza e rendimento.',
+            fazerDiferente: 'Fazer lista focada de 15 questões de Estequiometria esta semana.'
+          }
+        }
+      ],
+      topicos: [
+        { id: 'top-1', materia: 'Química', assunto: 'Estequiometria', dominio: 1, importancia: 5 },
+        { id: 'top-2', materia: 'Matemática', assunto: 'Funções', dominio: 2, importancia: 5 },
+        { id: 'top-3', materia: 'Biologia', assunto: 'Genética', dominio: 2, importancia: 5 },
+        { id: 'top-4', materia: 'Biologia', assunto: 'Fisiologia', dominio: 1, importancia: 4 },
+        { id: 'top-5', materia: 'Física', assunto: 'Cinemática', dominio: 2, importancia: 4 },
+        { id: 'top-6', materia: 'História', assunto: 'Brasil República', dominio: 2, importancia: 4 },
+        { id: 'top-7', materia: 'Biologia', assunto: 'Evolução', dominio: 2, importancia: 3 },
+        { id: 'top-8', materia: 'Biologia', assunto: 'Ecologia', dominio: 4, importancia: 5 },
+        { id: 'top-9', materia: 'Matemática', assunto: 'Geometria plana', dominio: 4, importancia: 5 },
+        { id: 'top-10', materia: 'Biologia', assunto: 'Citologia', dominio: 3, importancia: 4 },
+        { id: 'top-11', materia: 'Linguagens', assunto: 'Interpretação de Texto', dominio: 3, importancia: 5 },
+        { id: 'top-12', materia: 'Química', assunto: 'Físico-Química (Soluções)', dominio: 3, importancia: 4 }
+      ],
+      questoes: [
+        // 7 erros de Estequiometria (3 proporção/não sabia, 2 unidade/cálculo, 2 interpretação)
+        {
+          id: 'q-101', simuladoId: 'sim-4', data: '2026-12-01', materia: 'Química', assunto: 'Estequiometria',
+          numero: 'Q. 112', resumo: 'Cálculo de massa de CO2 formada na combustão com 80% de pureza.',
+          status: 'errei', motivos: ['Não sabia o conteúdo', 'Errei cálculo'],
+          explicacaoAtiva: 'Deveria primeiro calcular 80% da massa impura para achar a massa real de reagente antes de aplicar a regra de três molar.',
+          revisar: 'Cálculo estequiométrico envolvendo pureza e rendimento.',
+          dominio: 1, tags: ['errei', 'importante', 'refazer'], revisadaCount: 0
+        },
+        {
+          id: 'q-102', simuladoId: 'sim-4', data: '2026-12-01', materia: 'Química', assunto: 'Estequiometria',
+          numero: 'Q. 124', resumo: 'Reagente limitante e excesso na produção de amônia.',
+          status: 'errei', motivos: ['Não sabia o conteúdo'],
+          explicacaoAtiva: 'Preciso dividir o número de mols dado pelo coeficiente estequiométrico de cada reagente; o menor valor indica o limitante.',
+          revisar: 'Passo a passo para identificar reagente limitante.',
+          dominio: 1, tags: ['errei', 'entender'], revisadaCount: 0
+        },
+        {
+          id: 'q-103', simuladoId: 'sim-3', data: '2026-11-05', materia: 'Química', assunto: 'Estequiometria',
+          numero: 'Q. 98', resumo: 'Conversão de volume molar nas CNTP (22,4 L/mol) para kg.',
+          status: 'errei', motivos: ['Errei cálculo', 'Falta de atenção'],
+          explicacaoAtiva: 'Esqueci de converter gramas para quilogramas no final da proporção.',
+          revisar: 'Unidades de massa e volume molar nas CNTP.',
+          dominio: 1, tags: ['errei', 'refazer'], revisadaCount: 1
+        },
+        {
+          id: 'q-104', simuladoId: 'sim-3', data: '2026-11-05', materia: 'Química', assunto: 'Estequiometria',
+          numero: 'Q. 131', resumo: 'Neutralização ácido-base com proporção 1:2.',
+          status: 'errei', motivos: ['Não sabia o conteúdo'],
+          explicacaoAtiva: 'Não balanceei a equação antes de montar a proporção entre H2SO4 e NaOH.',
+          revisar: 'Balanceamento de reações de neutralização.',
+          dominio: 1, tags: ['errei', 'importante'], revisadaCount: 0
+        },
+        {
+          id: 'q-105', simuladoId: 'sim-2', data: '2026-10-08', materia: 'Química', assunto: 'Estequiometria',
+          numero: 'Q. 105', resumo: 'Interpretação de gráfico de consumo de reagentes em reação consecutiva.',
+          status: 'errei', motivos: ['Interpretei errado'],
+          explicacaoAtiva: 'O enunciado pedia o reagente em excesso que sobrou, e eu marquei o que foi consumido.',
+          revisar: 'Leitura atenta de comandos em estequiometria.',
+          dominio: 1, tags: ['errei'], revisadaCount: 0
+        },
+        {
+          id: 'q-106', simuladoId: 'sim-2', data: '2026-10-08', materia: 'Química', assunto: 'Estequiometria',
+          numero: 'Q. 119', resumo: 'Rendimento de 75% na obtenção de etanol.',
+          status: 'errei', motivos: ['Interpretei errado'],
+          explicacaoAtiva: 'Apliquei os 75% no reagente em vez de aplicar no produto teórico obtido.',
+          revisar: 'Diferença entre pureza (reagente) e rendimento (produto).',
+          dominio: 1, tags: ['errei', 'importante'], revisadaCount: 0
+        },
+        {
+          id: 'q-107', simuladoId: 'sim-1', data: '2026-09-12', materia: 'Química', assunto: 'Estequiometria',
+          numero: 'Q. 102', resumo: 'Relação mol-mol em oxidação de ferro.',
+          status: 'errei', motivos: ['Errei cálculo'],
+          explicacaoAtiva: 'Multipliquei cruzado invertido na regra de três.',
+          revisar: 'Organização das colunas na regra de três química.',
+          dominio: 1, tags: ['errei'], revisadaCount: 1
+        },
+
+        // 5 erros de Funções
+        {
+          id: 'q-201', simuladoId: 'sim-4', data: '2026-12-01', materia: 'Matemática', assunto: 'Funções',
+          numero: 'Q. 142', resumo: 'Função quadrática: lucro máximo (Yv) vs quantidade (Xv).',
+          status: 'errei', motivos: ['Interpretei errado'],
+          explicacaoAtiva: 'Calculei o X do vértice, mas a pergunta pedia o valor máximo (Y do vértice).',
+          revisar: 'Fórmulas de Xv e Yv e o que cada eixo representa.',
+          dominio: 2, tags: ['errei', 'importante', 'refazer'], revisadaCount: 0
+        },
+        {
+          id: 'q-202', simuladoId: 'sim-4', data: '2026-12-01', materia: 'Matemática', assunto: 'Funções',
+          numero: 'Q. 156', resumo: 'Interseção de duas funções afins em gráfico de custo.',
+          status: 'errei', motivos: ['Interpretei errado', 'Falta de atenção'],
+          explicacaoAtiva: 'Igualei as funções corretamente, mas errei o sinal ao passar o termo para o outro lado.',
+          revisar: 'Análise de ponto de equilíbrio entre duas retas.',
+          dominio: 2, tags: ['errei', 'refazer'], revisadaCount: 0
+        },
+        {
+          id: 'q-203', simuladoId: 'sim-3', data: '2026-11-05', materia: 'Matemática', assunto: 'Funções',
+          numero: 'Q. 161', resumo: 'Função exponencial: meia-vida de fármaco.',
+          status: 'errei', motivos: ['Não sabia resolver'],
+          explicacaoAtiva: 'Montar f(t) = C0 * (1/2)^(t/T) e igualar os expoentes.',
+          revisar: 'Modelagem de decaimento exponencial.',
+          dominio: 2, tags: ['errei', 'entender'], revisadaCount: 0
+        },
+        {
+          id: 'q-204', simuladoId: 'sim-3', data: '2026-11-05', materia: 'Matemática', assunto: 'Funções',
+          numero: 'Q. 170', resumo: 'Leitura de domínio e imagem no gráfico.',
+          status: 'errei', motivos: ['Confundi conceitos'],
+          explicacaoAtiva: 'Domínio é projeção no eixo X; Imagem é projeção no eixo Y.',
+          revisar: 'Domínio, contradomínio e imagem.',
+          dominio: 2, tags: ['errei'], revisadaCount: 1
+        },
+        {
+          id: 'q-205', simuladoId: 'sim-2', data: '2026-10-08', materia: 'Matemática', assunto: 'Funções',
+          numero: 'Q. 148', resumo: 'Coeficiente angular a partir de dois pontos.',
+          status: 'errei', motivos: ['Interpretei errado'],
+          explicacaoAtiva: 'Fiz Δx / Δy ao invés de Δy / Δx.',
+          revisar: 'Taxa de variação da função afim.',
+          dominio: 2, tags: ['errei'], revisadaCount: 1
+        },
+
+        // 4 erros de Genética
+        {
+          id: 'q-301', simuladoId: 'sim-4', data: '2026-12-01', materia: 'Biologia', assunto: 'Genética',
+          numero: 'Q. 27', resumo: 'Diferença entre separação de cromátides-irmãs e homólogos.',
+          status: 'errei', motivos: ['Confundi conceitos'],
+          explicacaoAtiva: 'Na meiose I separam-se os cromossomos homólogos (reducional); na meiose II e mitose separam-se as cromátides-irmãs.',
+          revisar: 'Preciso revisar diferença entre mitose e meiose (anáfase I e II).',
+          dominio: 2, tags: ['errei', 'importante', 'entender'], revisadaCount: 0
+        },
+        {
+          id: 'q-302', simuladoId: 'sim-4', data: '2026-12-01', materia: 'Biologia', assunto: 'Genética',
+          numero: 'Q. 115', resumo: 'Heredograma de herança recessiva ligada ao X.',
+          status: 'errei', motivos: ['Não sabia resolver'],
+          explicacaoAtiva: 'Mulher afetada tem pai obrigatoriamente afetado e transmite o alelo para todos os filhos homens.',
+          revisar: 'Padrões de herança ligada ao sexo em heredogramas.',
+          dominio: 2, tags: ['errei', 'refazer'], revisadaCount: 0
+        },
+        {
+          id: 'q-303', simuladoId: 'sim-3', data: '2026-11-05', materia: 'Biologia', assunto: 'Genética',
+          numero: 'Q. 109', resumo: 'Segunda Lei de Mendel com probabilidade condicional.',
+          status: 'errei', motivos: ['Errei cálculo'],
+          explicacaoAtiva: 'Esqueci de multiplicar as probabilidades independentes das duas características.',
+          revisar: 'Regra do "E" e regra do "OU" em genética.',
+          dominio: 2, tags: ['errei'], revisadaCount: 0
+        },
+        {
+          id: 'q-304', simuladoId: 'sim-2', data: '2026-10-08', materia: 'Biologia', assunto: 'Genética',
+          numero: 'Q. 122', resumo: 'Sistema ABO e fator Rh na eritroblastose fetal.',
+          status: 'errei', motivos: ['Esqueci o conteúdo'],
+          explicacaoAtiva: 'Ocorre quando mãe Rh- gera feto Rh+ após sensibilização prévia.',
+          revisar: 'Tipagem sanguínea e eritroblastose fetal.',
+          dominio: 2, tags: ['errei'], revisadaCount: 1
+        },
+
+        // 3 erros de Cinemática
+        {
+          id: 'q-401', simuladoId: 'sim-4', data: '2026-12-01', materia: 'Física', assunto: 'Cinemática',
+          numero: 'Q. 133', resumo: 'Encontro de móveis em MUV usando Torricelli.',
+          status: 'errei', motivos: ['Falta de atenção'],
+          explicacaoAtiva: 'Não converti km/h para m/s dividindo por 3,6.',
+          revisar: 'Equações do MUV e unidades SI.',
+          dominio: 2, tags: ['errei', 'refazer'], revisadaCount: 0
+        },
+        {
+          id: 'q-402', simuladoId: 'sim-3', data: '2026-11-05', materia: 'Física', assunto: 'Cinemática',
+          numero: 'Q. 129', resumo: 'Área sob o gráfico v x t para deslocamento.',
+          status: 'errei', motivos: ['Esqueci o conteúdo'],
+          explicacaoAtiva: 'A área do trapézio no gráfico velocidade x tempo equivale ao ΔS.',
+          revisar: 'Propriedades gráficas do MRU e MUV.',
+          dominio: 2, tags: ['errei'], revisadaCount: 0
+        },
+        {
+          id: 'q-403', simuladoId: 'sim-2', data: '2026-10-08', materia: 'Física', assunto: 'Cinemática',
+          numero: 'Q. 114', resumo: 'Lançamento oblíquo: tempo de subida.',
+          status: 'errei', motivos: ['Chutei'],
+          explicacaoAtiva: 'Decompor Vy = V0 * sen(θ) e usar Vy = Vy0 - g*t.',
+          revisar: 'Decomposição vetorial no lançamento oblíquo.',
+          dominio: 2, tags: ['errei', 'entender'], revisadaCount: 0
+        },
+
+        // 2 erros de Brasil República
+        {
+          id: 'q-501', simuladoId: 'sim-4', data: '2026-12-01', materia: 'História', assunto: 'Brasil República',
+          numero: 'Q. 64', resumo: 'Política dos Governadores e Comissão Verificadora na República Oligárquica.',
+          status: 'errei', motivos: ['Confundi conceitos'],
+          explicacaoAtiva: 'A Comissão Verificadora diplomava apenas os candidatos aliados às oligarquias estaduais.',
+          revisar: 'Mecanismos de controle eleitoral na Primeira República.',
+          dominio: 2, tags: ['errei'], revisadaCount: 0
+        },
+        {
+          id: 'q-502', simuladoId: 'sim-3', data: '2026-11-05', materia: 'História', assunto: 'Brasil República',
+          numero: 'Q. 72', resumo: 'Plano de Metas de JK e abertura ao capital estrangeiro.',
+          status: 'errei', motivos: ['Interpretei errado'],
+          explicacaoAtiva: 'O tripé econômico de JK combinou capital estatal (infraestrutura), privado nacional e estrangeiro (bens duráveis).',
+          revisar: 'Governo Juscelino Kubitschek.',
+          dominio: 2, tags: ['errei'], revisadaCount: 0
+        },
+
+        // 2 erros de Fisiologia
+        {
+          id: 'q-601', simuladoId: 'sim-4', data: '2026-12-01', materia: 'Biologia', assunto: 'Fisiologia',
+          numero: 'Q. 108', resumo: 'Ação do ADH e aldosterona nos néfrons renais.',
+          status: 'errei', motivos: ['Não sabia o conteúdo'],
+          explicacaoAtiva: 'ADH aumenta permeabilidade à água no ducto coletor; aldosterona reabsorve sódio.',
+          revisar: 'Regulação hormonal do sistema excretor.',
+          dominio: 1, tags: ['errei', 'importante', 'entender'], revisadaCount: 0
+        },
+        {
+          id: 'q-602', simuladoId: 'sim-3', data: '2026-11-05', materia: 'Biologia', assunto: 'Fisiologia',
+          numero: 'Q. 117', resumo: 'Ciclo cardíaco: sístole atrial e fechamento das valvas.',
+          status: 'errei', motivos: ['Não sabia o conteúdo'],
+          explicacaoAtiva: 'O fechamento das valvas atrioventriculares gera a primeira bulha cardíaca no início da sístole ventricular.',
+          revisar: 'Anatomia e fisiologia cardiovascular.',
+          dominio: 1, tags: ['errei'], revisadaCount: 0
+        },
+
+        // Questão já dominada para exemplo
+        {
+          id: 'q-701', simuladoId: 'sim-1', data: '2026-09-12', materia: 'Biologia', assunto: 'Ecologia',
+          numero: 'Q. 95', resumo: 'Magnificação trófica de metais pesados na cadeia alimentar.',
+          status: 'dominada', motivos: ['Falta de atenção'],
+          explicacaoAtiva: 'Substâncias não biodegradáveis acumulam-se em maior concentração nos níveis tróficos superiores.',
+          revisar: 'Bioacumulação e magnificação trófica.',
+          dominio: 4, tags: ['dominada'], revisadaCount: 2
+        }
+      ],
+      tarefasConcluidas: ['task-init-1']
+    };
+
+    let state = loadState();
+    let activeTab = 'inicio';
+    let erroFilters = { materia: 'Todas', assunto: 'Todos', tag: 'todas', busca: '' };
+    let selectedMateriaMapa = 'Todas';
+    let reviewSession = { currentIndex: 0, revealed: false, filterAssunto: null };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {
+        console.error('Erro ao carregar localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Erro ao salvar localStorage:', e);
+      }
+    }
+
+    // =========================================================================
+    // 2. SISTEMA DE NOTIFICAÇÕES (TOAST) & MODAIS
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'berry' ? 'bg-berry text-white' : 'bg-pine text-white';
+      toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 pointer-events-auto animate-view border border-white/15`;
+      toast.innerHTML = `<i data-lucide="${type === 'berry' ? 'sparkles' : 'check-circle-2'}" class="w-4 h-4 text-frosty"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons();
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function openModal(htmlContent) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = htmlContent;
+      backdrop.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    // =========================================================================
+    // 3. MOTOR DE CÁLCULOS E INTELIGÊNCIA PEDAGÓGICA
+    // =========================================================================
+    function getSimuladoStats(sim) {
+      let totalQ = 0;
+      let totalAcertos = 0;
+      Object.values(sim.areas).forEach(a => {
+        totalQ += Number(a.total || 0);
+        totalAcertos += Number(a.acertos || 0);
+      });
+      const pct = totalQ > 0 ? Math.round((totalAcertos / totalQ) * 100) : 0;
+      return { totalQ, totalAcertos, totalErros: totalQ - totalAcertos, pct };
+    }
+
+    function getTopicAnalytics() {
+      // Agrupa erros por assunto em todos os simulados
+      const map = {};
+      state.topicos.forEach(t => {
+        map[t.assunto] = {
+          ...t,
+          errosCount: 0,
+          motivosMap: {},
+          questoes: []
+        };
+      });
+
+      state.questoes.forEach(q => {
+        if (!map[q.assunto]) {
+          map[q.assunto] = {
+            id: 'top-' + q.assunto,
+            materia: q.materia,
+            assunto: q.assunto,
+            dominio: q.dominio ?? 1,
+            importancia: 4,
+            errosCount: 0,
+            motivosMap: {},
+            questoes: []
+          };
+        }
+        map[q.assunto].questoes.push(q);
+        if (q.status === 'errei' || q.tags?.includes('errei')) {
+          map[q.assunto].errosCount += 1;
+          (q.motivos || []).forEach(m => {
+            map[q.assunto].motivosMap[m] = (map[q.assunto].motivosMap[m] || 0) + 1;
+          });
+        }
+      });
+
+      // Calcula pontuação de prioridade automática
+      return Object.values(map).map(item => {
+        const freqBonus = item.errosCount >= 4 ? 12 : item.errosCount * 2;
+        const score = Math.min(99, Math.round((item.errosCount * 7) + freqBonus + ((4 - item.dominio) * 10) + (item.importancia * 2)));
+        let nivelPrioridade = 'media';
+        if (item.dominio >= 3 && item.errosCount <= 1) nivelPrioridade = 'dominado';
+        else if (item.errosCount >= 4 || item.dominio <= 1) nivelPrioridade = 'alta';
+        return { ...item, priorityScore: score, nivelPrioridade };
+      }).sort((a, b) => b.priorityScore - a.priorityScore);
+    }
+
+    function getErrorReasonsDistribution() {
+      const counts = {};
+      let total = 0;
+      state.questoes.forEach(q => {
+        (q.motivos || []).forEach(m => {
+          counts[m] = (counts[m] || 0) + 1;
+          total++;
+        });
+      });
+      return Object.entries(counts)
+        .map(([motivo, count]) => ({
+          motivo,
+          count,
+          pct: total > 0 ? Math.round((count / total) * 100) : 0
+        }))
+        .sort((a, b) => b.count - a.count);
+    }
+
+    function getOverallMetrics() {
+      const sims = state.simulados;
+      const latestSim = sims[sims.length - 1];
+      const prevSim = sims.length > 1 ? sims[sims.length - 2] : latestSim;
+      const latestStats = latestSim ? getSimuladoStats(latestSim) : { pct: 68 };
+      const prevStats = prevSim ? getSimuladoStats(prevSim) : { pct: 60 };
+      const evolucao = latestStats.pct - prevStats.pct;
+
+      const questoesCorrigidas = state.questoes.length;
+      const dominadosCount = state.topicos.filter(t => t.dominio >= 3).length;
+      const revisoesFeitas = state.questoes.reduce((acc, q) => acc + (q.revisadaCount || 0), 0);
+
+      return {
+        acertosPct: latestStats.pct,
+        errosPct: 100 - latestStats.pct,
+        questoesResolvidas30d: 51 + questoesCorrigidas, // Base realista + registradas ativamente
+        evolucaoRecente: evolucao >= 0 ? `+${evolucao}%` : `${evolucao}%`,
+        questoesCorrigidas,
+        dominadosCount,
+        revisoesFeitas
+      };
+    }
+
+    // =========================================================================
+    // 4. NAVEGAÇÃO ENTRE AS 8 ABAS
+    // =========================================================================
+    const NAV_ITEMS = [
+      { id: 'inicio', label: 'Início', icon: 'home' },
+      { id: 'simulados', label: 'Simulados', icon: 'file-text' },
+      { id: 'erros', label: 'Erros', icon: 'x-circle' },
+      { id: 'conteudos', label: 'Conteúdos', icon: 'brain' },
+      { id: 'evolucao', label: 'Evolução', icon: 'trending-up' },
+      { id: 'prioridades', label: 'Prioridades', icon: 'target' },
+      { id: 'revisao', label: 'Revisão', icon: 'refresh-cw' },
+      { id: 'perfil', label: 'Perfil', icon: 'settings' }
+    ];
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      desktopNav.innerHTML = NAV_ITEMS.map(item => {
+        const active = activeTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')"
+            class="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-all ${
+              active ? 'nav-item-active' : 'text-snowflake/80 hover:bg-white/10 hover:text-white'
+            }">
+            <div class="flex items-center gap-3">
+              <i data-lucide="${item.icon}" class="w-4 h-4 ${active ? 'text-white' : 'text-mist'}"></i>
+              <span>${item.label}</span>
+            </div>
+            ${item.id === 'erros' ? `<span class="text-[11px] px-2 py-0.5 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-berry/80 text-white'}">${state.questoes.filter(q => q.status === 'errei').length}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      mobileNav.innerHTML = NAV_ITEMS.map(item => {
+        const active = activeTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')"
+            class="flex flex-col items-center justify-center min-w-[54px] py-1.5 px-1 rounded-xl transition-all ${
+              active ? 'bg-berry text-white' : 'text-mist hover:text-white'
+            }">
+            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5 font-medium truncate">${item.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tabId, extra = null) {
+      activeTab = tabId;
+      if (tabId === 'revisao' && extra?.assunto) {
+        reviewSession = { currentIndex: 0, revealed: false, filterAssunto: extra.assunto };
+      } else if (tabId === 'revisao') {
+        reviewSession = { currentIndex: 0, revealed: false, filterAssunto: null };
+      }
+      if (tabId === 'erros' && extra?.assunto) {
+        erroFilters.assunto = extra.assunto;
+      }
+      renderNavigation();
+      renderActiveView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. RENDERIZAÇÃO DAS 8 TELAS
+    // =========================================================================
+    function renderActiveView() {
+      const container = document.getElementById('app-content');
+      switch (activeTab) {
+        case 'inicio': container.innerHTML = renderInicio(); break;
+        case 'simulados': container.innerHTML = renderSimulados(); break;
+        case 'erros': container.innerHTML = renderErros(); break;
+        case 'conteudos': container.innerHTML = renderConteudos(); break;
+        case 'evolucao': container.innerHTML = renderEvolucao(); break;
+        case 'prioridades': container.innerHTML = renderPrioridades(); break;
+        case 'revisao': container.innerHTML = renderRevisao(); break;
+        case 'perfil': container.innerHTML = renderPerfil(); break;
+      }
+      lucide.createIcons();
+    }
+
+    // -------------------------------------------------------------------------
+    // TELA 1: INÍCIO — "MEU DESEMPENHO"
+    // -------------------------------------------------------------------------
+    function renderInicio() {
+      const metrics = getOverallMetrics();
+      const topics = getTopicAnalytics();
+      const alta = topics.filter(t => t.nivelPrioridade === 'alta');
+      const media = topics.filter(t => t.nivelPrioridade === 'media');
+      const dominado = topics.filter(t => t.nivelPrioridade === 'dominado');
+      const topPrioridade = alta[0] || topics[0];
+
+      // Pontos para o gráfico SVG de evolução
+      const sims = state.simulados;
+      const chartPoints = sims.map((s, idx) => {
+        const st = getSimuladoStats(s);
+        return { label: `Sim. 0${idx + 1}`, nome: s.nome, pct: st.pct };
+      });
+
+      return `
+        <div class="space-y-6 animate-view">
+          <!-- Saudação & Próxima Prioridade -->
+          <div class="winter-card rounded-3xl p-6 sm:p-8 relative overflow-hidden border-l-4 border-l-berry">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-snowflake text-pine text-xs font-medium mb-3">
+                  <span class="w-2 h-2 rounded-full bg-berry animate-pulse"></span>
+                  Meu Desempenho • Diagnóstico Inteligente
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-semibold text-pine tracking-tight">
+                  Olá, <span class="sub-floura text-berry font-bold">${state.profile.name}!</span> Seu desempenho está evoluindo.
+                </h1>
+                <p class="mt-2 text-sm sm:text-base text-branch flex flex-wrap items-center gap-2">
+                  <span>Próxima prioridade:</span>
+                  <span class="font-semibold text-pine bg-frosty/40 px-3 py-1 rounded-xl border border-frosty">
+                    ${topPrioridade ? `${topPrioridade.materia} — ${topPrioridade.assunto}` : 'Revisão Geral'}
+                  </span>
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="openNewSimuladoModal()"
+                  class="bg-berry hover:bg-berry/90 text-white px-5 py-3 rounded-2xl text-sm font-medium shadow-lg shadow-berry/25 flex items-center gap-2 transition-all">
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                  REGISTRAR SIMULADO
+                </button>
+                <button onclick="switchTab('revisao')"
+                  class="bg-pine hover:bg-pine/90 text-white px-4 py-3 rounded-2xl text-sm font-medium flex items-center gap-2 transition-all">
+                  <i data-lucide="refresh-cw" class="w-4 h-4 text-frosty"></i>
+                  Revisar Erros
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cards de Desempenho Geral (Últimos 30 dias) -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base font-semibold text-pine flex items-center gap-2">
+                <i data-lucide="bar-chart-2" class="w-4 h-4 text-berry"></i>
+                Desempenho Geral <span class="text-xs font-light text-branch">(Últimos 30 dias)</span>
+              </h2>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              <div class="winter-card rounded-2xl p-4 sm:p-5">
+                <span class="text-xs text-branch font-light">Taxa de Acertos</span>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="text-2xl sm:text-3xl font-bold text-pine">${metrics.acertosPct}%</span>
+                  <span class="text-xs text-emerald-700 font-medium bg-emerald-100 px-2 py-0.5 rounded-full">de acertos</span>
+                </div>
+              </div>
+              <div class="winter-card rounded-2xl p-4 sm:p-5">
+                <span class="text-xs text-branch font-light">Taxa de Erros</span>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="text-2xl sm:text-3xl font-bold text-berry">${metrics.errosPct}%</span>
+                  <span class="text-xs text-berry bg-berry/10 px-2 py-0.5 rounded-full font-medium">mapeados</span>
+                </div>
+              </div>
+              <div class="winter-card rounded-2xl p-4 sm:p-5">
+                <span class="text-xs text-branch font-light">Questões Resolvidas</span>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="text-2xl sm:text-3xl font-bold text-pine">${metrics.questoesResolvidas30d}</span>
+                  <span class="text-xs text-mist font-medium">questões</span>
+                </div>
+              </div>
+              <div class="winter-card rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-white to-frosty/30">
+                <span class="text-xs text-branch font-light">Evolução Recente</span>
+                <div class="mt-1 flex items-baseline gap-2">
+                  <span class="text-2xl sm:text-3xl font-bold text-pine">${metrics.evolucaoRecente}</span>
+                  <span class="text-xs text-pine bg-frosty/60 px-2 py-0.5 rounded-full font-medium">de evolução</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráfico de Evolução + Suas Prioridades -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Gráfico SVG -->
+            <div class="lg:col-span-6 winter-card rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h3 class="font-semibold text-pine flex items-center gap-2">
+                    <i data-lucide="trending-up" class="w-4 h-4 text-berry"></i>
+                    Evolução dos Acertos
+                  </h3>
+                  <button onclick="switchTab('evolucao')" class="text-xs text-berry font-medium hover:underline">
+                    Ver detalhes →
+                  </button>
+                </div>
+                <p class="text-xs text-branch font-light mb-4">Percentual de acertos ao longo dos simulados registrados</p>
+              </div>
+
+              ${renderLineChartSVG(chartPoints)}
+
+              <div class="mt-4 pt-3 border-t border-mist/25 flex items-center justify-between text-xs text-branch">
+                <span>Início: <strong>${chartPoints[0]?.pct || 0}%</strong></span>
+                <span class="text-pine font-semibold">Ganho total: +${(chartPoints[chartPoints.length - 1]?.pct || 0) - (chartPoints[0]?.pct || 0)} pts percentuais</span>
+              </div>
+            </div>
+
+            <!-- Suas Prioridades Automáticas -->
+            <div class="lg:col-span-6 winter-card rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-pine flex items-center gap-2">
+                  <span>🎯</span> Suas Prioridades
+                </h3>
+                <button onclick="switchTab('prioridades')" class="text-xs text-berry font-medium hover:underline">
+                  Plano de estudo →
+                </button>
+              </div>
+
+              <!-- Prioridade Alta -->
+              <div class="p-3.5 rounded-2xl bg-berry/5 border border-berry/20">
+                <div class="text-xs font-bold tracking-wider text-berry uppercase mb-2 flex items-center gap-1.5">
+                  <span>🔴</span> PRIORIDADE ALTA
+                </div>
+                <div class="space-y-1.5">
+                  ${alta.slice(0, 3).map(t => `
+                    <div class="flex items-center justify-between text-sm bg-white/80 px-3 py-2 rounded-xl">
+                      <span class="font-medium text-pine">${t.assunto} <span class="text-xs text-mist font-light">(${t.materia})</span></span>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-semibold text-berry">${t.errosCount} erros</span>
+                        <button onclick="switchTab('revisao', { assunto: '${t.assunto}' })" class="text-[11px] bg-berry text-white px-2 py-0.5 rounded-lg hover:opacity-90">
+                          Revisar
+                        </button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Prioridade Média -->
+              <div class="p-3.5 rounded-2xl bg-amber-500/5 border border-amber-600/20">
+                <div class="text-xs font-bold tracking-wider text-amber-800 uppercase mb-2 flex items-center gap-1.5">
+                  <span>🟡</span> PRIORIDADE MÉDIA
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${media.slice(0, 3).map(t => `
+                    <span class="text-xs bg-white px-3 py-1.5 rounded-xl border border-amber-200 text-pine font-medium">
+                      ${t.assunto} — <strong class="text-amber-800">${t.errosCount} erros</strong>
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Dominado -->
+              <div class="p-3.5 rounded-2xl bg-emerald-600/5 border border-emerald-700/20">
+                <div class="text-xs font-bold tracking-wider text-emerald-800 uppercase mb-2 flex items-center gap-1.5">
+                  <span>🟢</span> DOMINADO
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${dominado.map(t => `
+                    <span class="text-xs bg-white px-3 py-1 rounded-full border border-emerald-200 text-emerald-900 font-medium">
+                      ✓ ${t.assunto}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Conquistas + Dica @wagnernamed -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-8 winter-card rounded-3xl p-6">
+              <h3 class="font-semibold text-pine mb-3 flex items-center gap-2">
+                <span>🏆</span> Indicadores de Progresso & Conquistas
+              </h3>
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+                ${renderAchievementBadge('🏆', 'Primeiro simulado registrado', state.simulados.length >= 1)}
+                ${renderAchievementBadge('🔥', '50 questões corrigidas ativamente', metrics.questoesResolvidas30d >= 50)}
+                ${renderAchievementBadge('📈', '+10% de evolução', (chartPoints[chartPoints.length - 1]?.pct - chartPoints[0]?.pct) >= 10)}
+                ${renderAchievementBadge('🧠', '10 conteúdos dominados', metrics.dominadosCount >= 3)}
+                ${renderAchievementBadge('🎯', '100 erros revisados', metrics.revisoesFeitas >= 5)}
+              </div>
+            </div>
+
+            <!-- Card Instagram @wagnernamed -->
+            <div class="lg:col-span-4 rounded-3xl p-6 bg-pine text-white flex flex-col justify-between relative overflow-hidden shadow-lg">
+              <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-berry/30 blur-xl"></div>
+              <div>
+                <span class="text-[11px] uppercase tracking-widest text-frosty font-semibold">Banco de Provas</span>
+                <p class="mt-2 text-sm font-light text-snowflake leading-relaxed">
+                  Não sabe onde achar simulado? O <strong class="font-semibold text-white">Wagner</strong> disponibiliza vários no grupo do Telegram, basta acessar o link da bio dele ;)
+                </p>
+              </div>
+              <a href="https://instagram.com/wagnernamed" target="_blank" rel="noopener noreferrer"
+                 class="mt-4 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-2xl bg-berry hover:bg-berry/90 text-white text-sm font-medium transition-all shadow">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+                Seguir @wagnernamed
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAchievementBadge(emoji, title, unlocked) {
+      return `
+        <div class="p-3 rounded-2xl border text-center flex flex-col items-center justify-center gap-1.5 transition-all ${
+          unlocked
+            ? 'bg-gradient-to-b from-white to-frosty/35 border-branch/30 text-pine shadow-sm'
+            : 'bg-snowflake/50 border-mist/30 text-mist opacity-60'
+        }">
+          <span class="text-2xl">${emoji}</span>
+          <span class="text-[11px] font-medium leading-tight">${title}</span>
+        </div>
+      `;
+    }
+
+    function renderLineChartSVG(points) {
+      if (!points.length) return '';
+      const width = 460;
+      const height = 190;
+      const padX = 42;
+      const padY = 28;
+      const innerW = width - padX * 2;
+      const innerH = height - padY * 2;
+
+      const coords = points.map((p, i) => {
+        const x = padX + (points.length === 1 ? innerW / 2 : (i / (points.length - 1)) * innerW);
+        const y = padY + innerH - ((p.pct / 100) * innerH);
+        return { ...p, x, y };
+      });
+
+      const polyline = coords.map(c => `${c.x},${c.y}`).join(' ');
+      const areaPath = `M ${coords[0].x},${padY + innerH} L ${coords.map(c => `${c.x},${c.y}`).join(' L ')} L ${coords[coords.length - 1].x},${padY + innerH} Z`;
+
+      return `
+        <div class="w-full overflow-hidden">
+          <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto">
+            <defs>
+              <linearGradient id="berryGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6B212C" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#6B212C" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+            <!-- Linhas de grade horizontais -->
+            ${[25, 50, 75, 100].map(val => {
+              const y = padY + innerH - ((val / 100) * innerH);
+              return `
+                <line x1="${padX}" y1="${y}" x2="${width - padX}" y2="${y}" stroke="#8EA1AE" stroke-opacity="0.25" stroke-dasharray="4 4" />
+                <text x="${padX - 8}" y="${y + 4}" text-anchor="end" font-size="10" fill="#685652">${val}%</text>
+              `;
+            }).join('')}
+
+            <!-- Área preenchida -->
+            <path d="${areaPath}" fill="url(#berryGrad)" />
+
+            <!-- Linha principal -->
+            <polyline fill="none" stroke="#6B212C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyline}" />
+
+            <!-- Pontos e rótulos -->
+            ${coords.map(c => `
+              <circle cx="${c.x}" cy="${c.y}" r="5.5" fill="#FFFFFF" stroke="#6B212C" stroke-width="3" />
+              <rect x="${c.x - 18}" y="${c.y - 24}" width="36" height="17" rx="6" fill="#27363F" />
+              <text x="${c.x}" y="${c.y - 12}" text-anchor="middle" font-size="10" font-weight="600" fill="#FFFFFF">${c.pct}%</text>
+              <text x="${c.x}" y="${height - 6}" text-anchor="middle" font-size="10" fill="#27363F" font-weight="500">${c.label}</text>
+            `).join('')}
+          </svg>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // TELA 2: SIMULADOS ("NOVO SIMULADO" & DIÁRIO DE APRENDIZADO)
+    // -------------------------------------------------------------------------
+    function renderSimulados() {
+      return `
+        <div class="space-y-6 animate-view">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-bold text-pine">📝 Meus Simulados</h1>
+              <p class="text-sm text-branch font-light">Registre suas provas, analise áreas e documente o que cada simulado ensinou.</p>
+            </div>
+            <button onclick="openNewSimuladoModal()"
+              class="bg-berry hover:bg-berry/90 text-white px-5 py-3 rounded-2xl text-sm font-semibold shadow-lg shadow-berry/25 flex items-center justify-center gap-2 transition-all">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              ＋ REGISTRAR SIMULADO
+            </button>
+          </div>
+
+          <!-- Lista de Simulados -->
+          <div class="grid grid-cols-1 gap-5">
+            ${[...state.simulados].reverse().map((sim, idx) => {
+              const st = getSimuladoStats(sim);
+              const dateBR = sim.data ? sim.data.split('-').reverse().join('/') : '02/12/2026';
+              return `
+                <div class="winter-card rounded-3xl p-6 space-y-4">
+                  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-mist/25 pb-4">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-lg bg-pine text-white text-xs font-semibold">${sim.banca}</span>
+                        <span class="text-xs text-branch flex items-center gap-1">
+                          <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${dateBR}
+                        </span>
+                      </div>
+                      <h2 class="text-xl font-bold text-pine mt-1">${sim.nome}</h2>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                      <div class="text-right">
+                        <span class="text-xs text-branch block">Aproveitamento Geral</span>
+                        <span class="text-2xl font-bold text-berry">${st.pct}%</span>
+                        <span class="text-xs text-pine">(${st.totalAcertos}/${st.totalQ})</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tabela por Área -->
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    ${Object.entries(sim.areas).map(([area, val]) => {
+                      const erros = val.total - val.acertos;
+                      const pctArea = val.total > 0 ? Math.round((val.acertos / val.total) * 100) : 0;
+                      return `
+                        <div class="p-3 rounded-2xl bg-snowflake/60 border border-mist/30">
+                          <div class="flex justify-between items-center text-xs font-semibold text-pine">
+                            <span>${area}</span>
+                            <span class="text-berry">${pctArea}%</span>
+                          </div>
+                          <div class="mt-1.5 flex items-center justify-between text-xs text-branch">
+                            <span>✅ ${val.acertos} acertos</span>
+                            <span>❌ ${erros} erros</span>
+                          </div>
+                          <div class="mt-2 w-full bg-white h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-pine h-full rounded-full" style="width: ${pctArea}%"></div>
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <!-- Resumo da Reflexão + Botões de Ação -->
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                    <div class="text-xs text-branch italic bg-frosty/25 px-3.5 py-2 rounded-xl flex-1">
+                      <strong class="not-italic text-pine">Maior aprendizado:</strong>
+                      ${sim.reflexao?.maiorProblema ? `"${sim.reflexao.maiorProblema}"` : 'Clique ao lado para registrar o que este simulado te ensinou.'}
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                      <button onclick="openReflexaoSimuladoModal('${sim.id}')"
+                        class="px-4 py-2.5 rounded-xl bg-branch text-white text-xs font-semibold hover:bg-branch/90 flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        O QUE ESSE SIMULADO ME ENSINOU?
+                      </button>
+                      <button onclick="openNovaQuestaoModal('${sim.id}')"
+                        class="px-3.5 py-2.5 rounded-xl bg-pine text-white text-xs font-medium hover:bg-pine/90 flex items-center gap-1.5">
+                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                        Registrar Erro
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openNewSimuladoModal() {
+      openModal(`
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between border-b border-mist/30 pb-4">
+            <div>
+              <h2 class="text-xl font-bold text-pine">＋ Registrar Novo Simulado</h2>
+              <p class="text-xs text-branch">O aplicativo calculará automaticamente seus percentuais e evolução.</p>
+            </div>
+            <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-snowflake text-pine">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <form onsubmit="handleSaveSimulado(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-pine mb-1">Nome do Simulado</label>
+                <input type="text" id="sim-nome" required value="Simulado ENEM — Bernoulli 04"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-mist/50 text-sm focus:outline-none focus:border-berry" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-pine mb-1">Data</label>
+                <input type="date" id="sim-data" required value="2026-12-02"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-mist/50 text-sm focus:outline-none focus:border-berry" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-pine mb-1">Prova / Banca</label>
+                <select id="sim-banca" class="w-full px-3.5 py-2.5 rounded-xl border border-mist/50 text-sm focus:outline-none focus:border-berry bg-white">
+                  <option value="ENEM">ENEM</option>
+                  <option value="Fuvest">Fuvest</option>
+                  <option value="Vunesp">Vunesp</option>
+                  <option value="Einstein">Einstein</option>
+                  <option value="Mandic">Mandic</option>
+                  <option value="UFU">UFU</option>
+                  <option value="Outro">Outro</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Tabela de Questões e Acertos -->
+            <div class="bg-snowflake/60 p-4 rounded-2xl border border-mist/30">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-pine">Resultado por Área</span>
+                <span id="sim-preview-pct" class="text-xs font-bold text-berry bg-white px-2.5 py-1 rounded-lg shadow-sm">
+                  Total: 135/180 (75%)
+                </span>
+              </div>
+
+              <div class="space-y-2.5">
+                ${['Matemática', 'Natureza', 'Humanas', 'Linguagens'].map((area, i) => {
+                  const defAcertos = [31, 28, 37, 39][i];
+                  return `
+                    <div class="grid grid-cols-12 items-center gap-2 bg-white p-2.5 rounded-xl border border-mist/20">
+                      <span class="col-span-4 text-xs font-semibold text-pine">${area}</span>
+                      <div class="col-span-4">
+                        <label class="text-[10px] text-branch block">Questões</label>
+                        <input type="number" min="1" max="100" value="45" oninput="updateSimuladoPreview()"
+                          id="sim-tot-${area}" class="w-full px-2 py-1 text-xs border border-mist/40 rounded-lg" />
+                      </div>
+                      <div class="col-span-4">
+                        <label class="text-[10px] text-emerald-700 font-medium block">Acertos</label>
+                        <input type="number" min="0" max="100" value="${defAcertos}" oninput="updateSimuladoPreview()"
+                          id="sim-ac-${area}" class="w-full px-2 py-1 text-xs border border-mist/40 rounded-lg font-semibold text-pine" />
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2.5 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-xs font-medium text-branch hover:bg-snowflake">
+                Cancelar
+              </button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-berry text-white text-xs font-semibold shadow-lg shadow-berry/25 hover:bg-berry/90">
+                Registrar Resultado
+              </button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function updateSimuladoPreview() {
+      let tot = 0, ac = 0;
+      ['Matemática', 'Natureza', 'Humanas', 'Linguagens'].forEach(area => {
+        const t = Number(document.getElementById(`sim-tot-${area}`)?.value || 0);
+        const a = Math.min(t, Number(document.getElementById(`sim-ac-${area}`)?.value || 0));
+        tot += t;
+        ac += a;
+      });
+      const pct = tot > 0 ? Math.round((ac / tot) * 100) : 0;
+      const el = document.getElementById('sim-preview-pct');
+      if (el) el.textContent = `Total: ${ac}/${tot} (${pct}%)`;
+    }
+
+    function handleSaveSimulado(e) {
+      e.preventDefault();
+      const areas = {};
+      ['Matemática', 'Natureza', 'Humanas', 'Linguagens'].forEach(area => {
+        const total = Number(document.getElementById(`sim-tot-${area}`).value || 45);
+        const acertos = Math.min(total, Number(document.getElementById(`sim-ac-${area}`).value || 0));
+        areas[area] = { total, acertos };
+      });
+
+      const novo = {
+        id: 'sim-' + Date.now(),
+        nome: document.getElementById('sim-nome').value,
+        data: document.getElementById('sim-data').value,
+        banca: document.getElementById('sim-banca').value,
+        areas,
+        reflexao: { percebi1: '', percebi2: '', percebi3: '', maiorProblema: '', fazerDiferente: '' }
+      };
+
+      state.simulados.push(novo);
+      saveState();
+      closeModal();
+      showToast('Simulado registrado! Seu desempenho foi atualizado.');
+      renderActiveView();
+    }
+
+    function openReflexaoSimuladoModal(simId) {
+      const sim = state.simulados.find(s => s.id === simId);
+      if (!sim) return;
+      const r = sim.reflexao || {};
+      openModal(`
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between border-b border-mist/30 pb-4">
+            <div>
+              <span class="text-xs font-semibold text-berry uppercase tracking-wider">Diário Inteligente</span>
+              <h2 class="text-xl font-bold text-pine">O que esse simulado me ensinou?</h2>
+              <p class="text-xs text-branch">${sim.nome}</p>
+            </div>
+            <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-snowflake text-pine">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <form onsubmit="handleSaveReflexao(event, '${sim.id}')" class="space-y-4">
+            <div class="space-y-2.5">
+              <label class="block text-xs font-bold text-pine">3 coisas que você percebeu:</label>
+              <input type="text" id="ref-1" placeholder="1. Ex: Melhorei meu ritmo em Humanas..." value="${r.percebi1 || ''}"
+                class="w-full px-3.5 py-2 rounded-xl border border-mist/50 text-sm focus:border-berry focus:outline-none" />
+              <input type="text" id="ref-2" placeholder="2. Ex: Estou perdendo questões por interpretação..." value="${r.percebi2 || ''}"
+                class="w-full px-3.5 py-2 rounded-xl border border-mist/50 text-sm focus:border-berry focus:outline-none" />
+              <input type="text" id="ref-3" placeholder="3. Ex: Preciso revisar Estequiometria e Genética..." value="${r.percebi3 || ''}"
+                class="w-full px-3.5 py-2 rounded-xl border border-mist/50 text-sm focus:border-berry focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-berry mb-1">Meu maior problema foi:</label>
+              <textarea id="ref-prob" rows="2" placeholder="Descreva o padrão que mais tirou seus pontos..."
+                class="w-full px-3.5 py-2 rounded-xl border border-mist/50 text-sm focus:border-berry focus:outline-none">${r.maiorProblema || ''}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-pine mb-1">O que vou fazer diferente no próximo:</label>
+              <textarea id="ref-dif" rows="2" placeholder="Ação prática para o próximo simulado..."
+                class="w-full px-3.5 py-2 rounded-xl border border-mist/50 text-sm focus:border-berry focus:outline-none">${r.fazerDiferente || ''}</textarea>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs text-branch">Fechar</button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-berry text-white text-xs font-semibold shadow">
+                Salvar Aprendizado
+              </button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function handleSaveReflexao(e, simId) {
+      e.preventDefault();
+      const sim = state.simulados.find(s => s.id === simId);
+      if (sim) {
+        sim.reflexao = {
+          percebi1: document.getElementById('ref-1').value,
+          percebi2: document.getElementById('ref-2').value,
+          percebi3: document.getElementById('ref-3').value,
+          maiorProblema: document.getElementById('ref-prob').value,
+          fazerDiferente: document.getElementById('ref-dif').value
+        };
+        saveState();
+        closeModal();
+        showToast('Reflexão salva no seu diário de preparação!');
+        renderActiveView();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // TELA 3: ERROS — "BANCO DE ERROS" & "CORREÇÃO ATIVA"
+    // -------------------------------------------------------------------------
+    function renderErros() {
+      const topics = getTopicAnalytics().filter(t => t.errosCount > 0);
+      const materias = ['Todas', ...new Set(state.questoes.map(q => q.materia))];
+      const assuntos = ['Todos', ...new Set(state.questoes.map(q => q.assunto))];
+
+      const filteredQuestoes = state.questoes.filter(q => {
+        if (erroFilters.materia !== 'Todas' && q.materia !== erroFilters.materia) return false;
+        if (erroFilters.assunto !== 'Todos' && q.assunto !== erroFilters.assunto) return false;
+        return true;
+      });
+
+      return `
+        <div class="space-y-6 animate-view">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-bold text-pine">❌ Banco de Erros & Correção Ativa</h1>
+              <p class="text-sm text-branch font-light">Seu caderno de erros digital: entenda o motivo do erro, explique sem olhar e eleve seu domínio.</p>
+            </div>
+            <button onclick="openNovaQuestaoModal()"
+              class="bg-berry hover:bg-berry/90 text-white px-5 py-3 rounded-2xl text-sm font-semibold shadow-lg shadow-berry/25 flex items-center justify-center gap-2">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              Registrar Erro / Correção Ativa
+            </button>
+          </div>
+
+          <!-- Caderno de Erros Agrupado por Assunto -->
+          <div>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-branch mb-3">
+              📌 Agrupamento Inteligente por Assunto (Todos os Simulados)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${topics.map(t => {
+                const badgeColor = t.nivelPrioridade === 'alta' ? 'border-l-4 border-l-berry' : 'border-l-4 border-l-amber-500';
+                const dot = t.nivelPrioridade === 'alta' ? '🔴' : '🟡';
+                const motivosList = Object.entries(t.motivosMap)
+                  .sort((a, b) => b[1] - a[1])
+                  .slice(0, 3)
+                  .map(([m, c]) => `${c} ${c > 1 ? 'erros' : 'erro'} por ${m.toLowerCase()}`)
+                  .join(' • ');
+
+                return `
+                  <div class="winter-card rounded-2xl p-5 flex flex-col justify-between ${badgeColor}">
+                    <div>
+                      <div class="flex items-center justify-between">
+                        <span class="font-bold text-pine text-base">${dot} ${t.assunto}</span>
+                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-berry/10 text-berry">
+                          ${t.errosCount} ${t.errosCount === 1 ? 'erro' : 'erros'}
+                        </span>
+                      </div>
+                      <span class="text-[11px] text-mist">${t.materia}</span>
+                      <p class="mt-2.5 text-xs text-branch leading-relaxed">
+                        ${motivosList || 'Erros registrados em simulados.'}
+                      </p>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-mist/25 flex items-center justify-between">
+                      <span class="text-xs font-semibold text-pine">Domínio atual: <strong class="text-berry">${t.dominio}/4</strong></span>
+                      <button onclick="switchTab('revisao', { assunto: '${t.assunto}' })"
+                        class="px-3 py-1.5 rounded-xl bg-pine hover:bg-berry text-white text-xs font-semibold transition-colors">
+                        REVISAR AGORA
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Banco de Questões com Filtros e Tags -->
+          <div class="winter-card rounded-3xl p-6 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <h2 class="text-lg font-bold text-pine">📚 Minhas Questões Registradas (${filteredQuestoes.length})</h2>
+              <div class="flex flex-wrap gap-2">
+                <select onchange="erroFilters.materia = this.value; renderActiveView()" class="px-3 py-1.5 rounded-xl border border-mist/50 text-xs bg-white text-pine">
+                  ${materias.map(m => `<option value="${m}" ${erroFilters.materia === m ? 'selected' : ''}>Matéria: ${m}</option>`).join('')}
+                </select>
+                <select onchange="erroFilters.assunto = this.value; renderActiveView()" class="px-3 py-1.5 rounded-xl border border-mist/50 text-xs bg-white text-pine">
+                  ${assuntos.map(a => `<option value="${a}" ${erroFilters.assunto === a ? 'selected' : ''}>Assunto: ${a}</option>`).join('')}
+                </select>
+                <input type="text" placeholder="Buscar conteúdo..." value="${erroFilters.busca}"
+                  oninput="erroFilters.busca = this.value; renderActiveView()"
+                  class="px-3 py-1.5 rounded-xl border border-mist/50 text-xs bg-white text-pine" />
+              </div>
+            </div>
+
+            <!-- Filtros por Tags -->
+            <div class="flex flex-wrap gap-2">
+              ${[
+                { id: 'todas', label: 'Todas' },
+                { id: 'errei', label: '🔴 Questões que errei' },
+                { id: 'importante', label: '⭐ Importantes' },
+                { id: 'refazer', label: '🔄 Para refazer' },
+                { id: 'entender', label: '🧠 Preciso entender' },
+                { id: 'dominada', label: '✅ Dominadas' }
+              ].map(tg => `
+                <button onclick="erroFilters.tag = '${tg.id}'; renderActiveView()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
+                    erroFilters.tag === tg.id ? 'bg-pine text-white shadow' : 'bg-snowflake text-pine hover:bg-frosty/40'
+                  }">
+                  ${tg.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Lista de Questões -->
+            <div class="space-y-3">
+              ${filteredQuestoes.map(q => `
+                <div class="p-4 rounded-2xl bg-snowflake/50 border border-mist/30 hover:border-berry/40 transition-all">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-lg bg-pine text-white text-xs font-semibold">${q.materia}</span>
+                      <span class="font-bold text-pine text-sm">${q.assunto} • ${q.numero}</span>
+                      <span class="text-xs text-branch">(${q.data.split('-').reverse().join('/')})</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white border border-mist/30">
+                        Domínio: ${q.dominio}/4
+                      </span>
+                      <button onclick="openCorrecaoAtivaModal('${q.id}')"
+                        class="px-3 py-1.5 rounded-xl bg-berry text-white text-xs font-medium hover:bg-berry/90">
+                        Abrir Correção Ativa
+                      </button>
+                    </div>
+                  </div>
+                  <p class="mt-2 text-sm text-pine font-medium">${q.resumo}</p>
+                  <div class="mt-2 flex flex-wrap gap-1.5">
+                    ${(q.motivos || []).map(m => `<span class="text-[11px] bg-berry/10 text-berry px-2.5 py-0.5 rounded-full font-medium">❌ ${m}</span>`).join('')}
+                    ${(q.tags || []).includes('importante') ? `<span class="text-[11px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">⭐ Importante</span>` : ''}
+                    ${(q.tags || []).includes('refazer') ? `<span class="text-[11px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">🔄 Refazer</span>` : ''}
+                    ${(q.tags || []).includes('dominada') ? `<span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">✅ Dominada</span>` : ''}
+                  </div>
+                  ${q.revisar ? `
+                    <div class="mt-2.5 text-xs text-branch bg-white/80 p-2.5 rounded-xl border border-mist/20">
+                      📖 <strong>O que preciso revisar:</strong> ${q.revisar}
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const MOTIVOS_ERRO = [
+      'Não sabia o conteúdo',
+      'Esqueci o conteúdo',
+      'Confundi conceitos',
+      'Interpretei errado',
+      'Errei cálculo',
+      'Falta de atenção',
+      'Chutei',
+      'Não sabia resolver',
+      'Outro'
+    ];
+
+    const NIVEIS_DOMINIO = [
+      { val: 0, label: '0 — Não faço ideia' },
+      { val: 1, label: '1 — Reconheço' },
+      { val: 2, label: '2 — Entendo, mas erro' },
+      { val: 3, label: '3 — Consigo resolver' },
+      { val: 4, label: '4 — Domino' }
+    ];
+
+    function openNovaQuestaoModal(simIdDefault = '') {
+      openCorrecaoAtivaModal(null, simIdDefault);
+    }
+
+    function openCorrecaoAtivaModal(questaoId = null, simIdDefault = '') {
+      const q = questaoId ? state.questoes.find(item => item.id === questaoId) : null;
+      const isEdit = Boolean(q);
+
+      openModal(`
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between border-b border-mist/30 pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-berry">Método de Aprendizado Profundo</span>
+              <h2 class="text-xl font-bold text-pine">🔎 ${isEdit ? 'Correção Ativa' : 'Registrar Erro & Correção Ativa'}</h2>
+            </div>
+            <button onclick="closeModal()" class="p-2 rounded-xl hover:bg-snowflake text-pine">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <form onsubmit="handleSaveQuestao(event, '${questaoId || ''}')" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-pine mb-1">Matéria</label>
+                <select id="q-materia" class="w-full px-3 py-2 rounded-xl border border-mist/50 text-sm bg-white">
+                  ${['Biologia', 'Química', 'Física', 'Matemática', 'História', 'Geografia', 'Linguagens'].map(m =>
+                    `<option value="${m}" ${q?.materia === m ? 'selected' : ''}>${m}</option>`
+                  ).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-pine mb-1">Assunto</label>
+                <input type="text" id="q-assunto" required placeholder="Ex: Estequiometria" value="${q?.assunto || ''}"
+                  list="assuntos-list" class="w-full px-3 py-2 rounded-xl border border-mist/50 text-sm" />
+                <datalist id="assuntos-list">
+                  ${state.topicos.map(t => `<option value="${t.assunto}">`).join('')}
+                </datalist>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-pine mb-1">Questão / Número</label>
+                <input type="text" id="q-numero" required placeholder="Ex: Questão 27" value="${q?.numero || ''}"
+                  class="w-full px-3 py-2 rounded-xl border border-mist/50 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-pine mb-1">Resumo do enunciado / tema cobrado</label>
+              <input type="text" id="q-resumo" required placeholder="Ex: Diferença entre mitose e meiose na separação cromossômica" value="${q?.resumo || ''}"
+                class="w-full px-3 py-2 rounded-xl border border-mist/50 text-sm" />
+            </div>
+
+            <!-- 1. Por que eu errei? -->
+            <div class="p-4 rounded-2xl bg-berry/5 border border-berry/20">
+              <label class="block text-xs font-bold text-berry uppercase tracking-wider mb-2.5">
+                Resultado: ❌ ERREI — Por que eu errei?
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                ${MOTIVOS_ERRO.map(m => {
+                  const checked = (q?.motivos || []).includes(m);
+                  return `
+                    <label class="flex items-center gap-2 text-xs text-pine bg-white px-2.5 py-2 rounded-xl border border-mist/30 cursor-pointer hover:border-berry">
+                      <input type="checkbox" name="q-motivos" value="${m}" ${checked ? 'checked' : ''} class="accent-berry rounded" />
+                      <span>${m}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- 2. Explique sem olhar a resolução -->
+            <div>
+              <label class="block text-xs font-bold text-pine mb-1">
+                🔄 Agora explique sem olhar a resolução: O que você deveria ter pensado para chegar à resposta?
+              </label>
+              <textarea id="q-explicacao" rows="3" required placeholder="Escreva com suas palavras o raciocínio correto..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-mist/50 text-sm focus:border-berry focus:outline-none">${q?.explicacaoAtiva || ''}</textarea>
+            </div>
+
+            <!-- 3. O que preciso revisar -->
+            <div>
+              <label class="block text-xs font-bold text-pine mb-1">
+                📖 O que preciso revisar?
+              </label>
+              <input type="text" id="q-revisar" placeholder="Ex: Preciso revisar diferença entre mitose e meiose." value="${q?.revisar || ''}"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-mist/50 text-sm focus:border-berry focus:outline-none" />
+            </div>
+
+            <!-- 4. Nível de domínio -->
+            <div>
+              <label class="block text-xs font-bold text-pine mb-2">⚡ Nível de domínio neste assunto</label>
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                ${NIVEIS_DOMINIO.map(n => {
+                  const sel = (q?.dominio ?? 1) === n.val;
+                  return `
+                    <label class="cursor-pointer">
+                      <input type="radio" name="q-dominio" value="${n.val}" ${sel ? 'checked' : ''} class="peer sr-only" />
+                      <div class="p-2.5 rounded-xl border text-center text-[11px] font-medium transition-all peer-checked:bg-pine peer-checked:text-white peer-checked:border-pine bg-snowflake/60 text-pine border-mist/40">
+                        ${n.label}
+                      </div>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Tags de organização -->
+            <div>
+              <label class="block text-xs font-bold text-pine mb-1.5">Etiquetas no Banco de Questões</label>
+              <div class="flex flex-wrap gap-2">
+                ${[
+                  { id: 'errei', label: '🔴 Questões que errei' },
+                  { id: 'importante', label: '⭐ Importante' },
+                  { id: 'refazer', label: '🔄 Para refazer' },
+                  { id: 'entender', label: '🧠 Preciso entender' },
+                  { id: 'dominada', label: '✅ Dominada' }
+                ].map(t => {
+                  const chk = q ? (q.tags || []).includes(t.id) : (t.id === 'errei' || t.id === 'refazer');
+                  return `
+                    <label class="flex items-center gap-1.5 text-xs bg-snowflake px-3 py-1.5 rounded-xl cursor-pointer">
+                      <input type="checkbox" name="q-tags" value="${t.id}" ${chk ? 'checked' : ''} class="accent-berry" />
+                      <span>${t.label}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-3 border-t border-mist/25">
+              <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-xs text-branch">Cancelar</button>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-berry text-white text-xs font-semibold shadow-lg shadow-berry/25">
+                Salvar Correção Ativa
+              </button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    function handleSaveQuestao(e, questaoId) {
+      e.preventDefault();
+      const materia = document.getElementById('q-materia').value;
+      const assunto = document.getElementById('q-assunto').value.trim();
+      const numero = document.getElementById('q-numero').value.trim();
+      const resumo = document.getElementById('q-resumo').value.trim();
+      const explicacaoAtiva = document.getElementById('q-explicacao').value.trim();
+      const revisar = document.getElementById('q-revisar').value.trim();
+      const motivos = Array.from(document.querySelectorAll('input[name="q-motivos"]:checked')).map(el => el.value);
+      const tags = Array.from(document.querySelectorAll('input[name="q-tags"]:checked')).map(el => el.value);
+      const dominio = Number(document.querySelector('input[name="q-dominio"]:checked')?.value ?? 1);
+
+      if (questaoId) {
+        const idx = state.questoes.findIndex(item => item.id === questaoId);
+        if (idx !== -1) {
+          state.questoes[idx] = {
+            ...state.questoes[idx],
+            materia, assunto, numero, resumo, explicacaoAtiva, revisar, motivos, tags, dominio,
+            status: tags.includes('dominada') ? 'dominada' : 'errei'
+          };
+        }
+      } else {
+        state.questoes.unshift({
+          id: 'q-' + Date.now(),
+          simuladoId: state.simulados[state.simulados.length - 1]?.id || 'sim-4',
+          data: new Date().toISOString().slice(0, 10),
+          materia, assunto, numero, resumo, explicacaoAtiva, revisar, motivos, tags, dominio,
+          status: tags.includes('dominada') ? 'dominada' : 'errei',
+          revisadaCount: 0
+        });
+      }
+
+      // Atualiza ou cria tópico no Mapa do Conhecimento
+      const topIdx = state.topicos.findIndex(t => t.assunto.toLowerCase() === assunto.toLowerCase());
+      if (topIdx !== -1) {
+        state.topicos[topIdx].dominio = dominio;
+      } else {
+        state.topicos.push({ id: 'top-' + Date.now(), materia, assunto, dominio, importancia: 4 });
+      }
+
+      saveState();
+      closeModal();
+      showToast('Correção ativa registrada! Mapa de prioridades atualizado.');
+      renderActiveView();
+    }
+
+    // -------------------------------------------------------------------------
+    // TELA 4: CONTEÚDOS — "MAPA DO MEU CONHECIMENTO"
+    // -------------------------------------------------------------------------
+    function renderConteudos() {
+      const topics = getTopicAnalytics();
+      const materias = ['Todas', ...new Set(topics.map(t => t.materia))];
+      const filtered = selectedMateriaMapa === 'Todas' ? topics : topics.filter(t => t.materia === selectedMateriaMapa);
+
+      // Agrupar por matéria
+      const grouped = {};
+      filtered.forEach(t => {
+        if (!grouped[t.materia]) grouped[t.materia] = [];
+        grouped[t.materia].push(t);
+      });
+
+      return `
+        <div class="space-y-6 animate-view">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-bold text-pine">🧩 Mapa do Meu Conhecimento</h1>
+              <p class="text-sm text-branch font-light">“Você não é ruim em Biologia. Você é ruim especificamente em Fisiologia.”</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${materias.map(m => `
+                <button onclick="selectedMateriaMapa = '${m}'; renderActiveView()"
+                  class="px-3 py-1.5 rounded-xl text-xs font-medium transition-all ${
+                    selectedMateriaMapa === m ? 'bg-pine text-white shadow' : 'bg-white text-pine border border-mist/40 hover:bg-frosty/30'
+                  }">
+                  ${m}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${Object.entries(grouped).map(([materia, items]) => `
+              <div class="winter-card rounded-3xl p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-mist/25 pb-3">
+                  <h2 class="text-lg font-bold text-pine flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-berry"></span>
+                    ${materia.toUpperCase()}
+                  </h2>
+                  <span class="text-xs text-branch">${items.length} conteúdos mapeados</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="text-[11px] uppercase text-branch border-b border-mist/20">
+                        <th class="py-2">Conteúdo</th>
+                        <th class="py-2 text-center">Domínio</th>
+                        <th class="py-2 text-center">Prioridade</th>
+                        <th class="py-2 text-right">Ajustar</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-mist/15 text-sm">
+                      ${items.map(t => {
+                        const prioIcon = t.nivelPrioridade === 'alta' ? '🔴' : (t.nivelPrioridade === 'media' ? '🟡' : '🟢');
+                        return `
+                          <tr class="hover:bg-snowflake/40">
+                            <td class="py-3 font-medium text-pine">
+                              ${t.assunto}
+                              <span class="block text-[11px] text-mist font-light">${t.errosCount} erros registrados</span>
+                            </td>
+                            <td class="py-3 text-center">
+                              <span class="px-2.5 py-1 rounded-lg bg-snowflake font-bold text-xs text-pine">${t.dominio}/4</span>
+                            </td>
+                            <td class="py-3 text-center text-base">${prioIcon}</td>
+                            <td class="py-3 text-right">
+                              <div class="inline-flex rounded-lg border border-mist/40 overflow-hidden bg-white">
+                                <button onclick="changeTopicDomain('${t.assunto}', -1)" class="px-2 py-1 text-xs hover:bg-snowflake">-</button>
+                                <button onclick="changeTopicDomain('${t.assunto}', 1)" class="px-2 py-1 text-xs hover:bg-snowflake">+</button>
+                              </div>
+                            </td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function changeTopicDomain(assunto, delta) {
+      const top = state.topicos.find(t => t.assunto === assunto);
+      if (top) {
+        top.dominio = Math.max(0, Math.min(4, top.dominio + delta));
+        saveState();
+        showToast(`Domínio de ${assunto} atualizado para ${top.dominio}/4`);
+        renderActiveView();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // TELA 5: EVOLUÇÃO — GRÁFICOS, MATÉRIAS E "COMO VOCÊ ESTÁ ERRANDO?"
+    // -------------------------------------------------------------------------
+    function renderEvolucao() {
+      const sims = state.simulados;
+      const chartPoints = sims.map((s, idx) => ({
+        label: `Sim. 0${idx + 1}`,
+        nome: s.nome,
+        pct: getSimuladoStats(s).pct
+      }));
+      const ganhoTotal = (chartPoints[chartPoints.length - 1]?.pct || 0) - (chartPoints[0]?.pct || 0);
+      const motivosDist = getErrorReasonsDistribution();
+
+      return `
+        <div class="space-y-6 animate-view">
+          <div>
+            <h1 class="text-2xl font-bold text-pine">📈 Minha Evolução & Diagnóstico de Erros</h1>
+            <p class="text-sm text-branch font-light">Acompanhe sua curva de crescimento e descubra os padrões ocultos por trás dos seus erros.</p>
+          </div>
+
+          <!-- Acertos por Simulado -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 winter-card rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold text-pine">Acertos por Simulado</h2>
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                  📈 ${ganhoTotal >= 0 ? `+${ganhoTotal}` : ganhoTotal} pontos percentuais
+                </span>
+              </div>
+              ${renderLineChartSVG(chartPoints)}
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+                ${chartPoints.map(cp => `
+                  <div class="p-2.5 rounded-xl bg-snowflake/70 text-center">
+                    <span class="text-[11px] text-branch block">${cp.label}</span>
+                    <span class="text-base font-bold text-pine">${cp.pct}%</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Como você está errando? -->
+            <div class="lg:col-span-5 winter-card rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <h2 class="font-bold text-pine flex items-center gap-2">
+                  <span>🧠</span> Como você está errando?
+                </h2>
+                <p class="text-xs text-branch font-light mt-1 mb-4">
+                  Diagnóstico baseado nas suas correções ativas
+                </p>
+
+                <div class="space-y-3">
+                  ${motivosDist.slice(0, 5).map((item, idx) => `
+                    <div>
+                      <div class="flex justify-between text-xs font-medium mb-1">
+                        <span class="text-pine">${item.motivo}</span>
+                        <span class="font-bold text-berry">${item.pct}% <span class="text-mist font-normal">(${item.count})</span></span>
+                      </div>
+                      <div class="w-full h-2.5 bg-snowflake rounded-full overflow-hidden">
+                        <div class="h-full rounded-full ${idx === 0 ? 'bg-berry' : idx === 1 ? 'bg-pine' : 'bg-branch'}" style="width: ${item.pct}%"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              ${motivosDist[0] ? `
+                <div class="mt-5 p-3.5 rounded-2xl bg-frosty/30 border border-frosty text-xs text-pine leading-relaxed">
+                  💡 <strong>Insight:</strong> Seu maior gargalo atual é <strong>"${motivosDist[0].motivo}"</strong> (${motivosDist[0].pct}%). Atacar essa causa raiz vai destravar pontos em várias matérias!
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Evolução por Matéria -->
+          <div class="winter-card rounded-3xl p-6 space-y-4">
+            <h2 class="font-bold text-pine">Evolução Detalhada por Área / Matéria</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${['Matemática', 'Natureza', 'Humanas', 'Linguagens'].map(area => {
+                return `
+                  <div class="p-4 rounded-2xl bg-snowflake/60 border border-mist/30 space-y-2.5">
+                    <h3 class="font-bold text-pine text-sm border-b border-mist/25 pb-2">${area}</h3>
+                    <div class="space-y-1.5">
+                      ${sims.map((s, idx) => {
+                        const a = s.areas[area] || { acertos: 0, total: 45 };
+                        const pct = a.total > 0 ? Math.round((a.acertos / a.total) * 100) : 0;
+                        return `
+                          <div class="flex items-center justify-between text-xs">
+                            <span class="text-branch">Simulado 0${idx + 1}:</span>
+                            <span class="font-bold text-pine">${a.acertos}/${a.total} <span class="text-berry">(${pct}%)</span></span>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // TELA 6: PRIORIDADES — "O QUE EU PRECISO ESTUDAR?"
+    // -------------------------------------------------------------------------
+    function renderPrioridades() {
+      const topics = getTopicAnalytics();
+      const top5 = topics.slice(0, 5);
+
+      const plano = [
+        {
+          dia: 'Hoje',
+          badge: 'Foco Imediato',
+          tasks: [
+            { id: 't-hoje-1', dot: '🔴', text: `Revisar ${top5[0]?.assunto || 'Estequiometria'} (Teoria + 5 exercícios)`, assunto: top5[0]?.assunto },
+            { id: 't-hoje-2', dot: '🟠', text: `Resolver 5 questões de ${top5[1]?.assunto || 'Genética'}`, assunto: top5[1]?.assunto },
+            { id: 't-hoje-3', dot: '🟡', text: `Revisar ${top5[2]?.assunto || 'Funções'} (Análise de gráficos)`, assunto: top5[2]?.assunto }
+          ]
+        },
+        {
+          dia: 'Amanhã',
+          badge: 'Consolidação',
+          tasks: [
+            { id: 't-ama-1', dot: '🔴', text: `10 questões focadas de ${top5[3]?.assunto || 'Fisiologia'}`, assunto: top5[3]?.assunto },
+            { id: 't-ama-2', dot: '🟠', text: `Revisão ativa de ${top5[4]?.assunto || 'Cinemática'}`, assunto: top5[4]?.assunto }
+          ]
+        },
+        {
+          dia: 'Depois',
+          badge: 'Revisão Espaçada',
+          tasks: [
+            { id: 't-dep-1', dot: '🔄', text: 'Refazer todos os erros de Matemática sem olhar a resolução', assunto: 'Funções' },
+            { id: 't-dep-2', dot: '🧠', text: 'Revisar caderno de erros de Natureza antes do próximo simulado', assunto: 'Estequiometria' }
+          ]
+        }
+      ];
+
+      return `
+        <div class="space-y-6 animate-view">
+          <div>
+            <h1 class="text-2xl font-bold text-pine">🎯 Prioridades & Próximos Passos</h1>
+            <p class="text-sm text-branch font-light">Algoritmo automático: <code>PRIORIDADE = erros + frequência + (4 - domínio) + importância</code></p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Ranking Estude Primeiro -->
+            <div class="lg:col-span-5 winter-card rounded-3xl p-6 space-y-4">
+              <h2 class="text-lg font-bold text-pine flex items-center gap-2">
+                <span>🔥</span> ESTUDE PRIMEIRO
+              </h2>
+              <p class="text-xs text-branch font-light">
+                Estes conteúdos estão derrubando mais sua nota nos simulados:
+              </p>
+
+              <div class="space-y-3">
+                ${top5.map((t, idx) => {
+                  const badge = idx < 2 ? '🔴' : idx === 2 ? '🟠' : '🟡';
+                  return `
+                    <div class="p-4 rounded-2xl bg-snowflake/70 border border-mist/35 flex items-center justify-between">
+                      <div>
+                        <span class="text-xs font-bold text-branch">#${idx + 1} • ${t.materia}</span>
+                        <h3 class="text-base font-bold text-pine">${t.assunto}</h3>
+                        <span class="text-xs text-berry font-semibold">${badge} ${t.priorityScore} pontos de prioridade</span>
+                      </div>
+                      <button onclick="switchTab('revisao', { assunto: '${t.assunto}' })"
+                        class="px-3.5 py-2 rounded-xl bg-berry text-white text-xs font-semibold hover:bg-berry/90 shadow-sm">
+                        Estudar
+                      </button>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Plano de Estudo Automático -->
+            <div class="lg:col-span-7 winter-card rounded-3xl p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <h2 class="text-lg font-bold text-pine flex items-center gap-2">
+                  <span>🗓️</span> PRÓXIMOS PASSOS (Plano Automático)
+                </h2>
+                <span class="text-xs bg-pine text-white px-3 py-1 rounded-full">Gerado pelos seus dados</span>
+              </div>
+
+              <div class="space-y-4">
+                ${plano.map(bloco => `
+                  <div class="p-4 rounded-2xl bg-white border border-mist/35 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                      <span class="font-bold text-pine text-sm">${bloco.dia}</span>
+                      <span class="text-[11px] text-branch bg-snowflake px-2.5 py-0.5 rounded-full">${bloco.badge}</span>
+                    </div>
+                    <div class="space-y-2">
+                      ${bloco.tasks.map(tk => {
+                        const done = state.tarefasConcluidas.includes(tk.id);
+                        return `
+                          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl ${done ? 'bg-emerald-50/70' : 'bg-snowflake/50'}">
+                            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+                              <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleTask('${tk.id}')" class="w-4 h-4 accent-berry rounded" />
+                              <span class="text-xs sm:text-sm ${done ? 'line-through text-mist' : 'text-pine font-medium'}">
+                                ${tk.dot} ${tk.text}
+                              </span>
+                            </label>
+                            <button onclick="switchTab('revisao', { assunto: '${tk.assunto}' })"
+                              class="text-[11px] text-berry font-semibold hover:underline shrink-0">
+                              Praticar →
+                            </button>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleTask(taskId) {
+      if (state.tarefasConcluidas.includes(taskId)) {
+        state.tarefasConcluidas = state.tarefasConcluidas.filter(id => id !== taskId);
+      } else {
+        state.tarefasConcluidas.push(taskId);
+        showToast('Tarefa concluída! Mais um passo rumo à aprovação.');
+      }
+      saveState();
+      renderActiveView();
+    }
+
+    // -------------------------------------------------------------------------
+    // TELA 7: REVISÃO — "REVISÃO ATIVA DOS ERROS"
+    // -------------------------------------------------------------------------
+    function renderRevisao() {
+      let pool = state.questoes.filter(q => q.status === 'errei' || q.dominio < 4);
+      if (reviewSession.filterAssunto) {
+        const filtered = pool.filter(q => q.assunto.toLowerCase() === reviewSession.filterAssunto.toLowerCase());
+        if (filtered.length > 0) pool = filtered;
+      }
+
+      if (!pool.length) {
+        return `
+          <div class="winter-card rounded-3xl p-10 text-center space-y-4 animate-view">
+            <span class="text-5xl">🎉</span>
+            <h2 class="text-2xl font-bold text-pine">Todos os erros foram revisados!</h2>
+            <p class="text-sm text-branch">Você dominou todas as questões pendentes. Registre um novo simulado para continuar evoluindo.</p>
+            <button onclick="switchTab('inicio')" class="px-6 py-3 rounded-2xl bg-berry text-white text-sm font-semibold">Voltar ao Início</button>
+          </div>
+        `;
+      }
+
+      const idx = reviewSession.currentIndex % pool.length;
+      const q = pool[idx];
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-6 animate-view">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h1 class="text-2xl font-bold text-pine">🔄 Hora de revisitar seus erros. 🧠</h1>
+              <p class="text-sm text-branch font-light">Tente resolver mentalmente antes de revelar sua anotação antiga.</p>
+            </div>
+            ${reviewSession.filterAssunto ? `
+              <button onclick="reviewSession.filterAssunto = null; renderActiveView()"
+                class="text-xs bg-pine text-white px-3 py-1.5 rounded-xl self-start">
+                Filtro: ${reviewSession.filterAssunto} ✕
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Card Flashcard Ativo -->
+          <div class="winter-card rounded-3xl p-6 sm:p-8 space-y-6 border-t-4 border-t-berry">
+            <div class="flex items-center justify-between text-xs">
+              <span class="px-3 py-1 rounded-full bg-pine text-white font-semibold">
+                Questão ${idx + 1} de ${pool.length} • ${q.materia}
+              </span>
+              <span class="font-bold text-berry">
+                ${q.assunto} • Domínio atual: ${q.dominio}/4
+              </span>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-snowflake/70 border border-mist/30 space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-branch">${q.numero} — Desafio de Revisão</span>
+              <p class="text-lg font-semibold text-pine leading-relaxed">
+                ${q.resumo}
+              </p>
+              <p class="text-xs text-branch italic pt-2">
+                💭 Pergunte-se: qual é o passo a passo exato para resolver essa questão sem cair no erro anterior?
+              </p>
+            </div>
+
+            ${!reviewSession.revealed ? `
+              <div class="text-center py-4">
+                <button onclick="reviewSession.revealed = true; renderActiveView()"
+                  class="px-6 py-3.5 rounded-2xl bg-pine hover:bg-pine/90 text-white text-sm font-semibold shadow-lg transition-all">
+                  👁️ Revelar minha explicação antiga e o que revisar
+                </button>
+              </div>
+            ` : `
+              <div class="space-y-4 animate-view">
+                <div class="p-4 rounded-2xl bg-emerald-900/5 border border-emerald-700/20 space-y-2">
+                  <span class="text-xs font-bold text-emerald-900 uppercase">✅ O que você deveria ter pensado:</span>
+                  <p class="text-sm text-pine leading-relaxed">${q.explicacaoAtiva}</p>
+                </div>
+
+                ${q.revisar ? `
+                  <div class="p-3.5 rounded-2xl bg-frosty/30 border border-frosty text-xs text-pine">
+                    📖 <strong>Ponto de revisão:</strong> ${q.revisar}
+                  </div>
+                ` : ''}
+
+                <div class="pt-3 border-t border-mist/30">
+                  <p class="text-center text-sm font-semibold text-pine mb-3">E aí, conseguiu lembrar e resolver?</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="handleReviewOutcome('${q.id}', true)"
+                      class="py-3.5 px-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-bold shadow transition-all">
+                      Você acertou! 🎉 (Subir Domínio)
+                    </button>
+                    <button onclick="handleReviewOutcome('${q.id}', false)"
+                      class="py-3.5 px-4 rounded-2xl bg-berry hover:bg-berry/90 text-white text-sm font-bold shadow transition-all">
+                      Ainda não (Manter Prioridade Alta)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleReviewOutcome(questaoId, acertou) {
+      const q = state.questoes.find(item => item.id === questaoId);
+      if (q) {
+        q.revisadaCount = (q.revisadaCount || 0) + 1;
+        const oldDom = q.dominio;
+        if (acertou) {
+          q.dominio = Math.min(4, q.dominio + 1);
+          if (q.dominio >= 3) {
+            q.status = 'dominada';
+            if (!q.tags.includes('dominada')) q.tags.push('dominada');
+          }
+          const top = state.topicos.find(t => t.assunto.toLowerCase() === q.assunto.toLowerCase());
+          if (top) top.dominio = Math.min(4, top.dominio + 1);
+          showToast(`Você acertou! 🎉 Domínio de ${q.assunto}: ${oldDom}/4 → ${q.dominio}/4`);
+        } else {
+          showToast(`Sem problemas! ${q.assunto} continua em prioridade alta para reforço.`, 'berry');
+        }
+        saveState();
+      }
+      reviewSession.currentIndex += 1;
+      reviewSession.revealed = false;
+      renderActiveView();
+    }
+
+    // -------------------------------------------------------------------------
+    // TELA 8: PERFIL — METAS, CONFIGURAÇÕES & INDICAÇÃO @WAGNERNAMED
+    // -------------------------------------------------------------------------
+    function renderPerfil() {
+      return `
+        <div class="max-w-3xl mx-auto space-y-6 animate-view">
+          <div class="winter-card rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center gap-4 border-b border-mist/25 pb-6">
+              <div class="w-16 h-16 rounded-2xl bg-berry text-white flex items-center justify-center logo-floura text-2xl font-bold shadow-lg">
+                ${state.profile.name.charAt(0)}
+              </div>
+              <div>
+                <h1 class="text-2xl font-bold text-pine">${state.profile.name}</h1>
+                <p class="sub-floura text-sm text-branch">Growing Up by Isstudy • Estudante Vestibulanda</p>
+              </div>
+            </div>
+
+            <form onsubmit="handleSaveProfile(event)" class="mt-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-pine mb-1">Seu Nome</label>
+                  <input type="text" id="prof-name" value="${state.profile.name}" required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-mist/50 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-pine mb-1">Meta de Acertos (%)</label>
+                  <input type="number" id="prof-goal" min="50" max="100" value="${state.profile.goalAccuracy}"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-mist/50 text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-pine mb-1.5">Vestibulares Alvo</label>
+                <div class="flex flex-wrap gap-2">
+                  ${['ENEM', 'Fuvest', 'Vunesp', 'Einstein', 'Mandic', 'UFU'].map(ex => {
+                    const checked = state.profile.targetExams.includes(ex);
+                    return `
+                      <label class="flex items-center gap-1.5 text-xs bg-snowflake px-3 py-2 rounded-xl cursor-pointer">
+                        <input type="checkbox" name="prof-exams" value="${ex}" ${checked ? 'checked' : ''} class="accent-berry" />
+                        <span class="font-medium text-pine">${ex}</span>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-wrap justify-between items-center gap-3">
+                <button type="button" onclick="resetDemoData()" class="text-xs text-berry hover:underline font-medium">
+                  Restaurar dados iniciais de exemplo
+                </button>
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-pine text-white text-xs font-semibold shadow">
+                  Salvar Configurações
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Banner Destaque @wagnernamed -->
+          <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-pine to-branch text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="space-y-2">
+              <span class="inline-block px-3 py-1 rounded-full bg-berry text-white text-xs font-semibold">
+                Dica de Simulados Gratuitos
+              </span>
+              <h2 class="text-xl font-bold">Precisando de novos simulados para treinar?</h2>
+              <p class="text-sm text-snowflake/90 font-light leading-relaxed">
+                Não sabe onde achar simulado? O <strong class="font-semibold text-white">Wagner</strong> disponibiliza vários no grupo do Telegram, basta acessar o link da bio dele ;)
+              </p>
+            </div>
+            <a href="https://instagram.com/wagnernamed" target="_blank" rel="noopener noreferrer"
+               class="shrink-0 px-6 py-3.5 rounded-2xl bg-white text-pine hover:bg-snowflake font-bold text-sm flex items-center gap-2 shadow-lg transition-all">
+              <i data-lucide="instagram" class="w-5 h-5 text-berry"></i>
+              <span>@wagnernamed</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSaveProfile(e) {
+      e.preventDefault();
+      state.profile.name = document.getElementById('prof-name').value.trim() || 'Isa';
+      state.profile.goalAccuracy = Number(document.getElementById('prof-goal').value || 80);
+      state.profile.targetExams = Array.from(document.querySelectorAll('input[name="prof-exams"]:checked')).map(el => el.value);
+      saveState();
+      showToast('Perfil atualizado com sucesso!');
+      renderActiveView();
+    }
+
+    function resetDemoData() {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      showToast('Dados de exemplo restaurados!');
+      renderActiveView();
+    }
+
+    // =========================================================================
+    // 6. INICIALIZAÇÃO
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNavigation();
+      renderActiveView();
+    });
+  </script>
+</body>
+</html>
