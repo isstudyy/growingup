@@ -3,1346 +3,748 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Growing Up by isstudy_</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        forest: {
-                            deep: '#283D32',
-                            moss: '#526B4D',
-                            sage: '#89977B',
-                            olive: '#A8AA83',
-                            brown: '#71543F',
-                            caramel: '#A17D5D',
-                            cream: '#F4F0E5',
-                            ivory: '#FBF8EF',
-                            gold: '#D5BC82',
-                            terracotta: '#C86D51'
-                        }
-                    },
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome for delicate icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Growing Up by isstudy_ — Jardim do Conhecimento</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
+        :root {
+            --verde-floresta: #283D32;
+            --verde-musgo: #526B4D;
+            --verde-salvia: #89977B;
+            --verde-oliva: #A8AA83;
+            --marrom-cafe: #71543F;
+            --marrom-caramelo: #A17D5D;
+            --bege-creme: #F4F0E5;
+            --marfim: #FBF8EF;
+            --dourado: #D5BC82;
+            --rosa-flor: #E8A5C8;
+            --azul-ceu: #A2D2DF;
+            --vermelho-alerta: #D96B43;
+            --texto-principal: #2C2825;
+            --sombra-suave: 0 10px 30px rgba(40, 61, 50, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #F4F0E5;
-            color: #283D32;
+        }
+
+        body {
+            background-color: var(--bege-creme);
+            color: var(--texto-principal);
+            min-height: 100vh;
+            display: flex;
             overflow-x: hidden;
+            position: relative;
+            background-image: radial-gradient(var(--dourado) 0.75px, transparent 0.75px);
+            background-size: 36px 36px;
+            background-opacity: 0.15;
         }
-        h1, h2, h3, h4, .serif-font {
+
+        /* Elementos Místicos de Fundo (Borboletas e Folhas) */
+        .butterfly {
+            position: fixed;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.7;
+            animation: voarBorboleta 18s infinite ease-in-out;
+        }
+        .b1 { top: 15%; left: 3%; animation-delay: 0s; }
+        .b2 { bottom: 10%; right: 4%; animation-delay: 5s; }
+
+        @keyframes voarBorboleta {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -25px) rotate(10deg); }
+            66% { transform: translate(-20px, 15px) rotate(-8deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        /* Layout Principal */
+        aside {
+            width: 280px;
+            background-color: var(--verde-floresta);
+            color: var(--marfim);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            box-shadow: 4px 0 25px rgba(0,0,0,0.1);
+            border-right: 1px solid rgba(213, 188, 130, 0.2);
+        }
+
+        .brand-box {
+            padding: 30px 24px;
+            border-bottom: 1px solid rgba(213, 188, 130, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-icon {
+            font-size: 2rem;
+        }
+
+        .brand-box h1 {
             font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--marfim);
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+
+        .brand-box span {
+            font-size: 0.75rem;
+            color: var(--dourado);
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
-        ::-webkit-scrollbar-track {
-            background: #F4F0E5;
+
+        .nav-menu {
+            list-style: none;
+            padding: 20px 14px;
+            overflow-y: auto;
+            flex: 1;
         }
-        ::-webkit-scrollbar-thumb {
-            background: #89977B;
-            border-radius: 9999px;
+
+        .nav-menu li {
+            padding: 12px 16px;
+            margin-bottom: 6px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #d2dbcd;
+            transition: all 0.25s ease;
+            position: relative;
         }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #526B4D;
+
+        .nav-menu li:hover {
+            background-color: rgba(137, 151, 123, 0.2);
+            color: var(--marfim);
+            transform: translateX(3px);
         }
-        /* Mystical background animations */
-        @keyframes floatButterfly {
-            0% { transform: translate(0, 0) rotate(0deg); opacity: 0.7; }
-            33% { transform: translate(30px, -25px) rotate(12deg); opacity: 0.9; }
-            66% { transform: translate(-20px, -40px) rotate(-8deg); opacity: 0.6; }
-            100% { transform: translate(0, 0) rotate(0deg); opacity: 0.7; }
+
+        .nav-menu li.active {
+            background-color: rgba(137, 151, 123, 0.3);
+            color: var(--dourado);
+            font-weight: 600;
+            border-left: 3.5px solid var(--dourado);
         }
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.3; transform: scale(0.8); }
-            50% { opacity: 1; transform: scale(1.2); }
+
+        main {
+            margin-left: 280px;
+            flex: 1;
+            padding: 40px 50px;
+            overflow-y: auto;
+            z-index: 2;
         }
-        .butterfly-1 {
+
+        /* Tipografia & Títulos */
+        h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--verde-floresta);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            border-bottom: 1px solid rgba(113, 84, 63, 0.15);
+            padding-bottom: 20px;
+        }
+
+        .page-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+
+        /* Cards e Estética Editorial */
+        .card {
+            background: var(--marfim);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: var(--sombra-suave);
+            border: 1px solid rgba(137, 151, 123, 0.25);
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .card::after {
+            content: "🌿";
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 1.2rem;
+            opacity: 0.3;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--marfim);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--sombra-suave);
+            border: 1px solid rgba(137, 151, 123, 0.2);
+            border-left: 5px solid var(--verde-musgo);
+        }
+
+        .stat-card.rosa { border-left-color: var(--rosa-flor); }
+        .stat-card.azul { border-left-color: var(--azul-ceu); }
+        .stat-card.dourado { border-left-color: var(--dourado); }
+
+        .stat-card h4 {
+            font-size: 0.82rem;
+            color: var(--marrom-cafe);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            color: var(--verde-floresta);
+        }
+
+        /* Botões */
+        .btn {
+            background-color: var(--verde-musgo);
+            color: var(--marfim);
+            border: none;
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(82, 107, 77, 0.2);
+        }
+
+        .btn:hover {
+            background-color: var(--verde-floresta);
+            transform: translateY(-2px);
+        }
+
+        .btn-secundario {
+            background-color: var(--marrom-caramelo);
+        }
+
+        /* Modals & Onboarding */
+        .modal-overlay {
             position: fixed;
-            top: 15%;
-            right: 8%;
-            font-size: 22px;
-            animation: floatButterfly 14s infinite ease-in-out;
-            pointer-events: none;
-            z-index: 0;
-            filter: drop-shadow(0 0 4px rgba(213, 188, 130, 0.5));
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(40, 61, 50, 0.65);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
         }
-        .butterfly-2 {
-            position: fixed;
-            bottom: 12%;
-            left: 320px;
-            font-size: 18px;
-            animation: floatButterfly 18s infinite ease-in-out reverse;
-            pointer-events: none;
-            z-index: 0;
-            filter: drop-shadow(0 0 4px rgba(213, 188, 130, 0.5));
+
+        .modal {
+            background: var(--marfim);
+            padding: 40px;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 620px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            border: 2px solid var(--dourado);
+            max-height: 90vh;
+            overflow-y: auto;
         }
-        .sparkle {
-            position: fixed;
-            width: 4px;
-            height: 4px;
-            background-color: #D5BC82;
-            border-radius: 50%;
-            animation: twinkle 3s infinite ease-in-out;
-            pointer-events: none;
-            z-index: 0;
+
+        .modal h3 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            color: var(--verde-floresta);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--marrom-cafe);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--verde-salvia);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #fff;
+            color: var(--texto-principal);
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--verde-floresta);
+            box-shadow: 0 0 0 3px rgba(82, 107, 77, 0.15);
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .tag-badge {
+            background: var(--verde-salvia);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .tag-badge.principal {
+            background: var(--verde-floresta);
+            border: 1px solid var(--dourado);
+        }
+
+        .hidden { display: none !important; }
+
+        /* Grade do Gabarito Interativo */
+        .gabarito-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 12px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding: 10px;
+            background: #f7f5ee;
+            border-radius: 12px;
+            border: 1px solid rgba(137, 151, 123, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .questao-box {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e2dec9;
+            text-align: center;
+        }
+
+        .questao-box label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--verde-floresta);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .questao-box select {
+            padding: 6px;
+            font-size: 0.9rem;
+            border-radius: 6px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .empty-state p {
+            color: var(--marrom-cafe);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col md:flex-row antialiased relative">
+<body>
 
-    <!-- Mystical decorative background elements -->
-    <div class="butterfly-1">🦋</div>
-    <div class="butterfly-2">🦋</div>
-    <div class="sparkle" style="top: 25%; left: 15%; animation-delay: 0.5s;"></div>
-    <div class="sparkle" style="top: 70%; right: 20%; animation-delay: 1.2s;"></div>
-    <div class="sparkle" style="top: 40%; left: 45%; animation-delay: 2.1s;"></div>
+    <div class="butterfly b1">🦋</div>
+    <div class="butterfly b2">🦋</div>
 
-    <!-- MAIN APP CONTAINER -->
-    <div id="app" class="flex-1 flex flex-col md:flex-row min-h-screen w-full relative z-10"></div>
+    <!-- Onboarding de Primeiro Acesso com Múltiplas Bancas -->
+    <div id="onboardingModal" class="modal-overlay hidden">
+        <div class="modal">
+            <h3>Vamos configurar seu espaço de estudos. 🌿</h3>
+            <p style="color: var(--marrom-cafe); margin-bottom: 20px; font-style: italic;">“Every little progress is a way of growing.”</p>
+            
+            <div class="form-group">
+                <label>Qual é o seu nome ou apelido?</label>
+                <input type="text" id="onbNome" placeholder="Ex: Isa">
+            </div>
+
+            <div class="form-group">
+                <label>Quais exames e vestibulares você está preparando? (Adicione quantos quiser)</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="onbInputVestibular" placeholder="Ex: ENEM, Fuvest, Unicamp...">
+                    <button type="button" class="btn" onclick="adicionarVestibularOnb()">Adicionar</button>
+                </div>
+                <div id="onbListaVestibulares" class="tag-container" style="margin-top: 10px;"></div>
+            </div>
+
+            <div class="form-group" id="grupoVestibularPrincipal" style="display:none;">
+                <label>Qual deles é o seu vestibular principal?</label>
+                <select id="onbVestibularPrincipal"></select>
+            </div>
+
+            <div class="form-group">
+                <label>Qual curso você pretende fazer?</label>
+                <input type="text" id="onbCurso" placeholder="Ex: Medicina / Direito / Computação">
+            </div>
+
+            <div class="form-group">
+                <label>Meta de acertos desejada (%)</label>
+                <input type="number" id="onbMeta" value="80" min="0" max="100">
+            </div>
+
+            <button class="btn" style="width: 100%; justify-content: center; margin-top: 10px;" onclick="salvarOnboarding()">Plantar Meu Jardim 🌳</button>
+        </div>
+    </div>
+
+    <!-- Menu Lateral Fixo -->
+    <aside>
+        <div class="brand-box">
+            <div class="brand-icon">🌱</div>
+            <div>
+                <h1>Growing Up</h1>
+                <span>by isstudy_</span>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <li class="active" onclick="mudarAba('visaoGeral', this)">🏠 Visão Geral</li>
+            <li onclick="mudarAba('simulados', this)">📝 Novo Simulado / Gabarito</li>
+            <li onclick="mudarAba('erros', this)">❌ Caderno de Erros</li>
+            <li onclick="mudarAba('desempenho', this)">📈 Desempenho</li>
+            <li onclick="mudarAba('historico', this)">📚 Histórico</li>
+            <li onclick="mudarAba('metas', this)">🎯 Metas</li>
+            <li onclick="mudarAba('config', this)">⚙️ Configurações</li>
+        </ul>
+    </aside>
+
+    <!-- Conteúdo Principal Dinâmico -->
+    <main>
+        <div class="page-header">
+            <h2 id="tituloSaudacao">Seu jardim está florescendo. 🦋</h2>
+            <div id="badgePrincipal" style="background: var(--verde-salvia); color: white; padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 0.9rem;">Preparação ativa</div>
+        </div>
+
+        <div id="conteudoDinamico">
+            <!-- Injetado dinamicamente via JS -->
+        </div>
+    </main>
 
     <script>
-        // ==========================================
-        // INITIAL STATE & LOCAL STORAGE PERSISTENCE
-        // ==========================================
-        const defaultState = {
-            profile: null, // { name, exam, course, year, targetPct, disciplinas: [] }
-            simulados: [], // [{ id, name, institution, date, totalQ, acertos, erros, emBranco, tempo, obs, disciplinasResumo: { [disc]: {total, acertos} } }]
-            questions: [], // [{ id, simuladoId, num, disciplina, conteudo, status, dificuldade, motivoErro, anotacao, revisado, date }]
-            metas: [],     // [{ id, title, target, current, completed }]
-            activeTab: 'overview'
+        // Estado Global da Aplicação
+        let appData = JSON.parse(localStorage.getItem('growingUpDataV2')) || {
+            configurado: false,
+            nome: '',
+            vestibulares: [],
+            vestibularPrincipal: '',
+            curso: '',
+            metaAcertos: 80,
+            simulados: [],
+            erros: []
         };
 
-        let state = loadState();
+        let tempVestibularesOnb = [];
 
-        function loadState() {
-            try {
-                const saved = localStorage.getItem('growing_up_isstudy_state');
-                if (saved) {
-                    return JSON.parse(saved);
-                }
-            } catch (e) {
-                console.error("Failed to load state", e);
-            }
-            return JSON.parse(JSON.stringify(defaultState));
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem('growing_up_isstudy_state', JSON.stringify(state));
-            } catch (e) {
-                console.error("Failed to save state", e);
-            }
-            render();
-        }
-
-        function resetAccountData() {
-            if (confirm("Tem certeza que deseja apagar todos os dados e reiniciar o seu jardim de estudos? Esta ação não pode ser desfeita.")) {
-                localStorage.removeItem('growing_up_isstudy_state');
-                state = JSON.parse(JSON.stringify(defaultState));
-                saveState();
-                showToast("Jardim reiniciado com sucesso.");
-            }
-        }
-
-        function exportJSON() {
-            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
-            const dlAnchor = document.createElement('a');
-            dlAnchor.setAttribute("href", dataStr);
-            dlAnchor.setAttribute("download", `growing_up_backup_${new Date().toISOString().slice(0,10)}.json`);
-            document.body.appendChild(dlAnchor);
-            dlAnchor.click();
-            dlAnchor.remove();
-            showToast("Backup exportado em JSON.");
-        }
-
-        function importJSON(event) {
-            const fileReader = new FileReader();
-            if (event.target.files[0]) {
-                fileReader.readAsText(event.target.files[0], "UTF-8");
-                fileReader.onload = event => {
-                    try {
-                        const parsed = JSON.parse(event.target.result);
-                        state = parsed;
-                        saveState();
-                        showToast("Dados importados com sucesso!");
-                    } catch (e) {
-                        showToast("Erro ao importar arquivo JSON.", "error");
-                    }
-                };
-            }
-        }
-
-        function exportCSV() {
-            if (state.simulados.length === 0) {
-                showToast("Não há simulados para exportar.", "error");
-                return;
-            }
-            let csvContent = "data:text/csv;charset=utf-8,Nome,Instituicao,Data,TotalQuestoes,Acertos,Erros,Branco,Aproveitamento\n";
-            state.simulados.forEach(s => {
-                const pct = s.totalQ > 0 ? Math.round((s.acertos / s.totalQ) * 100) : 0;
-                csvContent += `"${s.name}","${s.institution}","${s.date}",${s.totalQ},${s.acertos},${s.erros},${s.emBranco},${pct}%\n`;
-            });
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", "simulados_growing_up.csv");
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            showToast("Relatório CSV exportado.");
-        }
-
-        let toastMessage = null;
-        let toastType = 'success';
-        function showToast(msg, type='success') {
-            toastMessage = msg;
-            toastType = type;
-            render();
-            setTimeout(() => {
-                toastMessage = null;
-                render();
-            }, 3500);
-        }
-
-        // Navigation Items definition
-        const navItems = [
-            { id: 'overview', label: 'Visão geral', icon: 'fa-seedling' },
-            { id: 'simulados', label: 'Novo simulado', icon: 'fa-file-circle-plus' },
-            { id: 'questions', label: 'Correção de questões', icon: 'fa-list-check' },
-            { id: 'errors', label: 'Banco de erros', icon: 'fa-book-skull' },
-            { id: 'performance', label: 'Desempenho', icon: 'fa-chart-line' },
-            { id: 'calendar', label: 'Calendário', icon: 'fa-calendar-days' },
-            { id: 'goals', label: 'Metas', icon: 'fa-bullseye' },
-            { id: 'history', label: 'Histórico', icon: 'fa-clock-rotate-left' },
-            { id: 'settings', label: 'Configurações', icon: 'fa-gear' }
-        ];
-
-        let currentModal = null;
-        let modalData = null;
-
-        function openModal(name, data=null) {
-            currentModal = name;
-            modalData = data;
-            render();
-        }
-
-        function closeModal() {
-            currentModal = null;
-            modalData = null;
-            render();
-        }
-
-        // ==========================================
-        // MAIN RENDER DISPATCHER
-        // ==========================================
-        function render() {
-            const app = document.getElementById('app');
-            if (!app) return;
-
-            let html = '';
-
-            // Toast notification banner
-            if (toastMessage) {
-                html += `
-                    <div class="fixed top-5 right-5 z-50 bg-forest-ivory border border-forest-gold shadow-lg rounded-2xl px-5 py-3 flex items-center space-x-3 transition transform animate-bounce">
-                        <i class="fa-solid ${toastType === 'error' ? 'fa-circle-exclamation text-forest-terracotta' : 'fa-circle-check text-forest-moss'} text-lg"></i>
-                        <span class="text-sm font-semibold text-forest-deep">${toastMessage}</span>
-                    </div>
-                `;
-            }
-
-            // Onboarding check
-            if (!state.profile) {
-                html += renderOnboardingWizard();
+        window.onload = function() {
+            if (!appData.configurado) {
+                document.getElementById('onboardingModal').classList.remove('hidden');
             } else {
-                // Sidebar Layout & Main Content
-                html += `
-                    <!-- SIDEBAR DESKTOP -->
-                    <aside class="hidden md:flex flex-col w-72 bg-forest-deep text-forest-ivory p-6 shadow-xl shrink-0 border-r border-forest-moss/30">
-                        <div class="flex items-center space-x-3 mb-10 pb-6 border-b border-forest-sage/20">
-                            <div class="w-12 h-12 rounded-2xl bg-forest-moss/40 border border-forest-gold/40 flex items-center justify-center text-forest-gold shadow-sm">
-                                <i class="fa-solid fa-tree text-xl"></i>
-                            </div>
-                            <div>
-                                <h1 class="font-serif text-xl font-bold tracking-wide text-forest-ivory">Growing Up</h1>
-                                <span class="text-[11px] text-forest-gold tracking-widest font-sans uppercase">by isstudy_</span>
-                            </div>
-                        </div>
-
-                        <nav class="flex-1 space-y-1.5 overflow-y-auto pr-1">
-                            ${navItems.map(item => `
-                                <button onclick="state.activeTab = '${item.id}'; render();" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium transition relative group ${state.activeTab === item.id ? 'bg-forest-moss/50 text-forest-ivory font-semibold shadow-inner border-l-4 border-forest-gold' : 'text-forest-sage hover:bg-forest-moss/20 hover:text-forest-ivory'}">
-                                    <i class="fa-solid ${item.icon} w-5 text-center text-forest-gold"></i>
-                                    <span>${item.label}</span>
-                                </button>
-                            `).join('')}
-                        </nav>
-
-                        <div class="pt-4 border-t border-forest-sage/20 mt-4">
-                            <div class="bg-forest-moss/20 rounded-2xl p-4 border border-forest-sage/30 text-center">
-                                <p class="text-xs font-semibold text-forest-ivory">${state.profile.name}</p>
-                                <p class="text-[11px] text-forest-gold truncate mt-0.5">${state.profile.exam} • ${state.profile.course || 'Estudante'}</p>
-                            </div>
-                        </div>
-                    </aside>
-
-                    <!-- MOBILE HEADER & NAV -->
-                    <div class="md:hidden flex flex-col w-full bg-forest-deep text-forest-ivory px-4 py-3 sticky top-0 z-40 border-b border-forest-moss/30 shadow-md">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center space-x-2">
-                                <div class="w-9 h-9 rounded-xl bg-forest-moss/40 border border-forest-gold/40 flex items-center justify-center text-forest-gold">
-                                    <i class="fa-solid fa-tree text-sm"></i>
-                                </div>
-                                <span class="font-serif font-bold text-lg text-forest-ivory">Growing Up <span class="text-xs font-sans text-forest-gold">by isstudy_</span></span>
-                            </div>
-                            <button onclick="openModal('mobile_menu')" class="w-10 h-10 rounded-xl bg-forest-moss/30 flex items-center justify-center text-forest-gold hover:bg-forest-moss/50">
-                                <i class="fa-solid fa-bars text-lg"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- MAIN CONTENT AREA -->
-                    <main class="flex-1 flex flex-col min-w-0 bg-forest-cream overflow-y-auto">
-                        <div class="max-w-7xl w-full mx-auto p-4 sm:p-8 flex-1">
-                            ${renderActiveTabContent()}
-                        </div>
-                    </main>
-                `;
+                renderizarAbaAtiva();
             }
-
-            // Modal container
-            if (currentModal) {
-                html += renderModalContent();
-            }
-
-            app.innerHTML = html;
-        }
-
-        // ==========================================
-        // 1. FIRST ACCESS / ONBOARDING WIZARD
-        // ==========================================
-        let tempProfile = {
-            name: '',
-            exam: 'ENEM',
-            course: '',
-            year: '2026',
-            targetPct: 80,
-            disciplinas: ['Matemática', 'Física', 'Química', 'Biologia', 'Português', 'Redação', 'História', 'Geografia', 'Filosofia/Sociologia', 'Inglês/Espanhol']
         };
 
-        function renderOnboardingWizard() {
-            return `
-                <div class="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-forest-cream via-forest-ivory to-forest-sage/20 p-4 relative z-10">
-                    <div class="max-w-xl w-full bg-forest-ivory rounded-3xl p-8 sm:p-10 shadow-2xl border border-forest-gold/40 relative">
-                        <!-- Decorative branch corner SVG -->
-                        <div class="absolute top-4 right-4 text-forest-moss/30 pointer-events-none">
-                            <i class="fa-solid fa-feather text-2xl"></i>
-                        </div>
-
-                        <div class="text-center mb-8">
-                            <div class="w-20 h-20 bg-forest-deep rounded-3xl mx-auto flex items-center justify-center text-forest-gold shadow-md mb-4 border border-forest-gold/30">
-                                <i class="fa-solid fa-tree text-3xl"></i>
-                            </div>
-                            <h2 class="font-serif text-3xl font-bold text-forest-deep tracking-wide">Growing Up</h2>
-                            <p class="text-xs text-forest-caramel font-sans uppercase tracking-widest mt-1">by isstudy_</p>
-                            <p class="text-sm italic font-serif text-forest-moss mt-3">“Every little progress is a way of growing.”</p>
-                        </div>
-
-                        <div class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Como podemos te chamar?</label>
-                                <input type="text" id="onb_name" value="${tempProfile.name}" placeholder="Ex: Isa" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss font-medium">
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Vestibular / Exame</label>
-                                    <input type="text" id="onb_exam" value="${tempProfile.exam}" placeholder="Ex: ENEM / Fuvest / Unicamp" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Curso pretendido</label>
-                                    <input type="text" id="onb_course" value="${tempProfile.course}" placeholder="Ex: Medicina" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Ano de preparação</label>
-                                    <input type="text" id="onb_year" value="${tempProfile.year}" placeholder="Ex: 2026" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Meta de aproveitamento (%)</label>
-                                    <input type="number" id="onb_target" value="${tempProfile.targetPct}" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Disciplinas a acompanhar (separadas por vírgula)</label>
-                                <input type="text" id="onb_disciplinas" value="${tempProfile.disciplinas.join(', ')}" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                            </div>
-
-                            <button onclick="submitOnboarding()" class="w-full mt-6 py-3.5 bg-forest-deep hover:bg-forest-moss text-forest-ivory font-semibold rounded-xl shadow-lg transition flex items-center justify-center space-x-2 border border-forest-gold/30">
-                                <i class="fa-solid fa-seedling text-forest-gold"></i>
-                                <span>Plantar meu jardim de estudos</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
+        function adicionarVestibularOnb() {
+            const input = document.getElementById('onbInputVestibular');
+            const val = input.value.trim();
+            if (val && !tempVestibularesOnb.includes(val)) {
+                tempVestibularesOnb.push(val);
+                input.value = '';
+                atualizarTagsVestibularesOnb();
+            }
         }
 
-        function submitOnboarding() {
-            const name = document.getElementById('onb_name').value.trim();
-            const exam = document.getElementById('onb_exam').value.trim();
-            const course = document.getElementById('onb_course').value.trim();
-            const year = document.getElementById('onb_year').value.trim();
-            const targetPct = parseInt(document.getElementById('onb_target').value) || 80;
-            const discInput = document.getElementById('onb_disciplinas').value.trim();
+        function removerVestibularOnb(vest) {
+            tempVestibularesOnb = tempVestibularesOnb.filter(v => v !== vest);
+            atualizarTagsVestibularesOnb();
+        }
 
-            if (!name) {
-                showToast("Por favor, digite seu nome.", "error");
+        function atualizarTagsVestibularesOnb() {
+            const container = document.getElementById('onbListaVestibulares');
+            const selectPrincipal = document.getElementById('onbVestibularPrincipal');
+            const grupoPrincipal = document.getElementById('grupoVestibularPrincipal');
+
+            container.innerHTML = '';
+            selectPrincipal.innerHTML = '';
+
+            if (tempVestibularesOnb.length > 0) {
+                grupoPrincipal.style.display = 'block';
+                tempVestibularesOnb.forEach(v => {
+                    container.innerHTML += `<span class="tag-badge">${v} <span onclick="removerVestibularOnb('${v}')" style="cursor:pointer; font-weight:bold;">&times;</span></span>`;
+                    selectPrincipal.innerHTML += `<option value="${v}">${v}</option>`;
+                });
+            } else {
+                grupoPrincipal.style.display = 'none';
+            }
+        }
+
+        function salvarOnboarding() {
+            const nome = document.getElementById('onbNome').value.trim();
+            const curso = document.getElementById('onbCurso').value.trim();
+            const meta = document.getElementById('onbMeta').value;
+            const principal = document.getElementById('onbVestibularPrincipal').value;
+
+            if (!nome) {
+                alert('Por favor, informe seu nome.');
+                return;
+            }
+            if (tempVestibularesOnb.length === 0) {
+                alert('Adicione pelo menos um vestibular/exame.');
                 return;
             }
 
-            const disciplinas = discInput ? discInput.split(',').map(d => d.trim()).filter(Boolean) : tempProfile.disciplinas;
+            appData.nome = nome;
+            appData.vestibulares = [...tempVestibularesOnb];
+            appData.vestibularPrincipal = principal || tempVestibularesOnb[0];
+            appData.curso = curso || 'Geral';
+            appData.metaAcertos = Number(meta) || 80;
+            appData.configurado = true;
 
-            state.profile = { name, exam: exam || 'ENEM', course, year: year || '2026', targetPct, disciplinas };
-            saveState();
-            showToast("Jardim plantado com sucesso! Bem-vindo(a), " + name + ".");
+            localStorage.setItem('growingUpDataV2', JSON.stringify(appData));
+            document.getElementById('onboardingModal').classList.add('hidden');
+            renderizarAbaAtiva();
         }
 
+        let abaAtual = 'visaoGeral';
 
-        // ==========================================
-        // ROUTER / TAB DISPATCHER
-        // ==========================================
-        function renderActiveTabContent() {
-            switch (state.activeTab) {
-                case 'overview': return renderOverviewTab();
-                case 'simulados': return renderSimuladosTab();
-                case 'questions': return renderQuestionsTab();
-                case 'errors': return renderErrorsTab();
-                case 'performance': return renderPerformanceTab();
-                case 'calendar': return renderCalendarTab();
-                case 'goals': return renderGoalsTab();
-                case 'history': return renderHistoryTab();
-                case 'settings': return renderSettingsTab();
-                default: return renderOverviewTab();
+        function mudarAba(aba, elemento) {
+            document.querySelectorAll('.nav-menu li').forEach(li => li.classList.remove('active'));
+            if (elemento) elemento.classList.add('active');
+            abaAtual = aba;
+            renderizarAbaAtiva();
+        }
+
+        function renderizarAbaAtiva() {
+            document.getElementById('tituloSaudacao').innerText = `Seu jardim está florescendo, ${appData.nome}. 🦋`;
+            document.getElementById('badgePrincipal').innerText = `${appData.vestibularPrincipal || 'Estudos'} • Meta: ${appData.metaAcertos}%`;
+
+            const container = document.getElementById('conteudoDinamico');
+
+            if (abaAtual === 'visaoGeral') {
+                let totalSimulados = appData.simulados.length;
+                let totalAcertosGeral = appData.simulados.reduce((acc, s) => acc + s.acertos, 0);
+                let totalQuestoesGeral = appData.simulados.reduce((acc, s) => acc + s.total, 0);
+                let mediaAcertos = totalQuestoesGeral > 0 ? ((totalAcertosGeral / totalQuestoesGeral) * 100).toFixed(1) : 0;
+                let melhorResultado = appData.simulados.length > 0 ? Math.max(...appData.simulados.map(s => s.percentual)) : 0;
+
+                container.innerHTML = `
+                    <div class="grid-4">
+                        <div class="stat-card">
+                            <h4>Simulados Realizados</h4>
+                            <div class="value">${totalSimulados}</div>
+                        </div>
+                        <div class="stat-card rosa">
+                            <h4>Média de Acertos</h4>
+                            <div class="value">${mediaAcertos}%</div>
+                        </div>
+                        <div class="stat-card azul">
+                            <h4>Melhor Resultado</h4>
+                            <div class="value">${melhorResultado}%</div>
+                        </div>
+                        <div class="stat-card dourado">
+                            <h4>Meta Atual</h4>
+                            <div class="value">${appData.metaAcertos}%</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        ${totalSimulados === 0 ? `
+                            <div class="empty-state">
+                                <p>Você ainda não registrou nenhum simulado no seu bosque. Comece cadastrando sua primeira prova e enviando o gabarito.</p>
+                                <button class="btn" onclick="mudarAba('simulados', document.querySelectorAll('.nav-menu li')[1])">Cadastrar Primeiro Simulado</button>
+                            </div>
+                        ` : `
+                            <h3 style="margin-bottom: 15px;">Últimos Simulados Registrados</h3>
+                            <p style="color: var(--marrom-cafe);">Continue regando seus estudos com constância!</p>
+                        `}
+                    </div>
+                `;
+            } else if (abaAtual === 'simulados') {
+                // Tela de Novo Simulado com Gabarito Interativo
+                container.innerHTML = `
+                    <div class="card">
+                        <h3>Cadastrar Simulado & Enviar Gabarito</h3>
+                        <p style="color: var(--marrom-cafe); margin-bottom: 25px;">Insira os dados gerais e preencha rapidamente o que marcou em cada questão.</p>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label>Nome do Simulado</label>
+                                <input type="text" id="simNome" placeholder="Ex: Simulado ENEM 1 / Fuvest 1ª Fase">
+                            </div>
+                            <div class="form-group">
+                                <label>Vestibular / Instituição</label>
+                                <select id="simVestibular">
+                                    ${appData.vestibulares.map(v => `<option value="${v}">${v}</option>`).join('')}
+                                    <option value="Outro">Outro</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label>Data de Realização</label>
+                                <input type="date" id="simData">
+                            </div>
+                            <div class="form-group">
+                                <label>Quantidade Total de Questões</label>
+                                <input type="number" id="simQtd" value="10" min="1" max="200" onchange="gerarCamposGabarito()">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Gabarito Interativo (O que você marcou vs. Resposta Correta)</label>
+                            <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">Informe a resposta correta e o que você marcou. Se errou, poderá classificar o motivo a seguir.</p>
+                            <div id="gabaritoContainer" class="gabarito-grid"></div>
+                        </div>
+
+                        <button class="btn" onclick="processarSimuladoComGabarito()">Processar Simulado e Corrigir Erros 🌿</button>
+                    </div>
+                `;
+                gerarCamposGabarito();
+            } else if (abaAtual === 'erros') {
+                container.innerHTML = `
+                    <div class="card">
+                        <h3>Caderno de Erros</h3>
+                        <p style="color: var(--marrom-cafe); margin-bottom: 20px;">Questões que exigem atenção especial no seu bosque de conhecimento.</p>
+                        ${appData.erros.length === 0 ? '<p style="color: #777;">Nenhum erro registrado ainda. Excelente trabalho!</p>' : `
+                            <ul>
+                                ${appData.erros.map(e => `<li>Simulado: ${e.simulado} - Questão ${e.questao} (Motivo: ${e.motivo})</li>`).join('')}
+                            </ul>
+                        `}
+                    </div>
+                `;
+            } else if (abaAtual === 'metas') {
+                container.innerHTML = `
+                    <div class="card">
+                        <h3>Metas de Aproveitamento</h3>
+                        <p style="color: var(--marrom-cafe);">Sua meta atual é de <strong>${appData.metaAcertos}%</strong> de acertos nos exames (${appData.vestibularPrincipal}).</p>
+                    </div>
+                `;
+            } else if (abaAtual === 'config') {
+                container.innerHTML = `
+                    <div class="card">
+                        <h3>Configurações do Perfil</h3>
+                        <p style="color: var(--marrom-cafe);">Nome: <strong>${appData.nome}</strong></p>
+                        <p style="color: var(--marrom-cafe);">Vestibular Principal: <strong>${appData.vestibularPrincipal}</strong></p>
+                        <p style="color: var(--marrom-cafe);">Curso: <strong>${appData.curso}</strong></p>
+                        <button class="btn btn-secundario" style="margin-top: 15px;" onclick="localStorage.removeItem('growingUpDataV2'); location.reload();">Reiniciar Dados do Perfil</button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="card">
+                        <h3>${aba.toUpperCase()}</h3>
+                        <p style="color: var(--marrom-cafe);">Esta seção está pronta para receber seus registros.</p>
+                    </div>
+                `;
             }
         }
 
+        function gerarCamposGabarito() {
+            const qtd = parseInt(document.getElementById('simQtd').value) || 10;
+            const container = document.getElementById('gabaritoContainer');
+            container.innerHTML = '';
 
-        // ==========================================
-        // 3. DASHBOARD / VISÃO GERAL
-        // ==========================================
-        function renderOverviewTab() {
-            const totalSimulados = state.simulados.length;
-            let totalQAll = 0;
-            let totalAcertosAll = 0;
-            let melhorPct = 0;
-
-            state.simulados.forEach(s => {
-                totalQAll += s.totalQ;
-                totalAcertosAll += s.acertos;
-                const pct = s.totalQ > 0 ? Math.round((s.acertos / s.totalQ) * 100) : 0;
-                if (pct > melhorPct) melhorPct = pct;
-            });
-
-            const mediaGeral = totalQAll > 0 ? Math.round((totalAcertosAll / totalQAll) * 100) : 0;
-            const errorCount = state.questions.filter(q => q.status === 'errei').length;
-            const pendingReviews = state.questions.filter(q => q.status === 'errei' && !q.revisado).length;
-
-            return `
-                <div class="space-y-8 animate-fadeIn">
-                    <!-- Top Greeting Banner -->
-                    <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4 relative overflow-hidden">
-                        <div class="absolute -right-10 -bottom-10 text-forest-sage/10 text-9xl pointer-events-none">
-                            <i class="fa-solid fa-tree"></i>
-                        </div>
-                        <div>
-                            <span class="text-xs uppercase tracking-widest text-forest-caramel font-semibold">Bosque Acadêmico</span>
-                            <h2 class="font-serif text-3xl font-bold text-forest-deep mt-1">Seu jardim está florescendo, ${state.profile.name}. 🌿</h2>
-                            <p class="text-xs text-forest-moss mt-1 italic">“Cada pequeno avanço também conta para a sua aprovação no ${state.profile.exam}.”</p>
-                        </div>
-                        <button onclick="state.activeTab='simulados'; render();" class="px-5 py-3 bg-forest-deep hover:bg-forest-moss text-forest-ivory font-semibold text-xs rounded-xl shadow transition flex items-center space-x-2 border border-forest-gold/30">
-                            <i class="fa-solid fa-file-circle-plus text-forest-gold"></i>
-                            <span>+ Novo Simulado</span>
-                        </button>
-                    </div>
-
-                    <!-- 4 Summary Cards -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="bg-forest-ivory p-6 rounded-3xl border border-forest-gold/30 shadow-sm flex items-center justify-between">
-                            <div>
-                                <span class="text-xs font-semibold uppercase tracking-wider text-forest-caramel">Simulados Realizados</span>
-                                <h3 class="font-serif text-3xl font-bold text-forest-deep mt-1">${totalSimulados}</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-2xl bg-forest-cream border border-forest-gold/40 flex items-center justify-center text-forest-deep">
-                                <i class="fa-solid fa-file-lines text-lg text-forest-moss"></i>
-                            </div>
-                        </div>
-
-                        <div class="bg-forest-ivory p-6 rounded-3xl border border-forest-gold/30 shadow-sm flex items-center justify-between">
-                            <div>
-                                <span class="text-xs font-semibold uppercase tracking-wider text-forest-caramel">Média de Acertos</span>
-                                <h3 class="font-serif text-3xl font-bold text-forest-deep mt-1">${mediaGeral}%</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-2xl bg-forest-cream border border-forest-gold/40 flex items-center justify-center text-forest-deep">
-                                <i class="fa-solid fa-chart-pie text-lg text-forest-moss"></i>
-                            </div>
-                        </div>
-
-                        <div class="bg-forest-ivory p-6 rounded-3xl border border-forest-gold/30 shadow-sm flex items-center justify-between">
-                            <div>
-                                <span class="text-xs font-semibold uppercase tracking-wider text-forest-caramel">Melhor Resultado</span>
-                                <h3 class="font-serif text-3xl font-bold text-forest-deep mt-1">${melhorPct}%</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-2xl bg-forest-cream border border-forest-gold/40 flex items-center justify-center text-forest-deep">
-                                <i class="fa-solid fa-trophy text-lg text-forest-gold"></i>
-                            </div>
-                        </div>
-
-                        <div class="bg-forest-ivory p-6 rounded-3xl border border-forest-gold/30 shadow-sm flex items-center justify-between">
-                            <div>
-                                <span class="text-xs font-semibold uppercase tracking-wider text-forest-caramel">Meta de Acertos</span>
-                                <h3 class="font-serif text-3xl font-bold text-forest-deep mt-1">${state.profile.targetPct}%</h3>
-                            </div>
-                            <div class="w-12 h-12 rounded-2xl bg-forest-cream border border-forest-gold/40 flex items-center justify-center text-forest-deep">
-                                <i class="fa-solid fa-bullseye text-lg text-forest-terracotta"></i>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Smart Rule-based Insights & Evolution Chart -->
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <!-- Evolution Chart Card -->
-                        <div class="lg:col-span-2 bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm space-y-4">
-                            <div class="flex items-center justify-between">
-                                <h3 class="font-serif text-xl font-bold text-forest-deep">Evolução dos Simulados</h3>
-                                <span class="text-xs text-forest-moss font-semibold">${totalSimulados} provas registradas</span>
-                            </div>
-                            ${totalSimulados === 0 ? `
-                                <div class="h-64 flex flex-col items-center justify-center text-center p-6 bg-forest-cream/50 rounded-2xl border border-dashed border-forest-sage/40">
-                                    <i class="fa-solid fa-seedling text-3xl text-forest-moss mb-2"></i>
-                                    <p class="text-xs text-forest-deep font-semibold">Nenhum simulado registrado ainda.</p>
-                                    <p class="text-[11px] text-forest-caramel mt-1">Seus gráficos de crescimento aparecerão aqui assim que você registrar sua primeira prova.</p>
-                                </div>
-                            ` : `
-                                <div class="h-64 flex items-end space-x-4 pt-8 pb-4 px-2 border-b border-forest-sage/30 overflow-x-auto">
-                                    ${state.simulados.map((s, idx) => {
-                                        const pct = s.totalQ > 0 ? Math.round((s.acertos / s.totalQ) * 100) : 0;
-                                        return `
-                                            <div class="flex-1 flex flex-col items-center h-full justify-end group relative min-w-[50px]">
-                                                <!-- Tooltip -->
-                                                <div class="absolute -top-14 bg-forest-deep text-forest-ivory text-[10px] rounded-xl px-3 py-1.5 opacity-0 group-hover:opacity-100 transition shadow-lg pointer-events-none z-20 whitespace-nowrap">
-                                                    <p class="font-bold">${s.name}</p>
-                                                    <p>${pct}% de acertos (${s.acertos}/${s.totalQ})</p>
-                                                </div>
-                                                <span class="text-[11px] font-bold text-forest-deep mb-1">${pct}%</span>
-                                                <div style="height: ${Math.max(pct, 10)}%;" class="w-full bg-forest-moss hover:bg-forest-deep rounded-t-xl transition-all duration-500 shadow-sm border-t-2 border-forest-gold"></div>
-                                                <span class="text-[10px] text-forest-caramel mt-2 truncate w-full text-center">#${idx+1}</span>
-                                            </div>
-                                        `;
-                                    }).join('')}
-                                </div>
-                            `}
-                        </div>
-
-                        <!-- Smart Alerts Box -->
-                        <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm space-y-4">
-                            <h3 class="font-serif text-xl font-bold text-forest-deep">Recomendações do Bosque</h3>
-                            <div class="space-y-3">
-                                ${pendingReviews > 0 ? `
-                                    <div class="p-3.5 bg-forest-cream rounded-2xl border border-forest-terracotta/30 flex items-start space-x-3">
-                                        <i class="fa-solid fa-triangle-exclamation text-forest-terracotta mt-0.5"></i>
-                                        <div>
-                                            <p class="text-xs font-bold text-forest-deep">Revisões Pendentes</p>
-                                            <p class="text-[11px] text-forest-moss mt-0.5">Você possui ${pendingReviews} questões erradas aguardando revisão ativa no Banco de Erros.</p>
-                                        </div>
-                                    </div>
-                                ` : ''}
-
-                                ${totalSimulados === 0 ? `
-                                    <div class="p-3.5 bg-forest-cream rounded-2xl border border-forest-sage/40 flex items-start space-x-3">
-                                        <i class="fa-solid fa-seedling text-forest-moss mt-0.5"></i>
-                                        <div>
-                                            <p class="text-xs font-bold text-forest-deep">Inicie sua Jornada</p>
-                                            <p class="text-[11px] text-forest-moss mt-0.5">Cadastre seu primeiro simulado para gerar diagnósticos de desempenho automáticos.</p>
-                                        </div>
-                                    </div>
-                                ` : `
-                                    <div class="p-3.5 bg-forest-cream rounded-2xl border border-forest-gold/40 flex items-start space-x-3">
-                                        <i class="fa-solid fa-circle-check text-forest-moss mt-0.5"></i>
-                                        <div>
-                                            <p class="text-xs font-bold text-forest-deep">Ritmo Constante</p>
-                                            <p class="text-[11px] text-forest-moss mt-0.5">Seu histórico está ativo. Continue registrando os resultados após cada prova.</p>
-                                        </div>
-                                    </div>
-                                `}
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Disciplinas Progress & Recent Sims -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <!-- Disciplinas Progress -->
-                        <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm space-y-4">
-                            <h3 class="font-serif text-xl font-bold text-forest-deep">Aproveitamento por Disciplina</h3>
-                            <div class="space-y-3">
-                                ${state.profile.disciplinas.map(disc => {
-                                    // Calculate stats for this disc
-                                    let discTotal = 0;
-                                    let discAcertos = 0;
-                                    state.simulados.forEach(s => {
-                                        if (s.disciplinasResumo && s.disciplinasResumo[disc]) {
-                                            discTotal += s.disciplinasResumo[disc].total || 0;
-                                            discAcertos += s.disciplinasResumo[disc].acertos || 0;
-                                        }
-                                    });
-                                    const pct = discTotal > 0 ? Math.round((discAcertos / discTotal) * 100) : 0;
-                                    return `
-                                        <div>
-                                            <div class="flex justify-between text-xs font-semibold text-forest-deep mb-1">
-                                                <span>${disc}</span>
-                                                <span>${pct}% (${discAcertos}/${discTotal})</span>
-                                            </div>
-                                            <div class="w-full h-2.5 bg-forest-cream rounded-full overflow-hidden border border-forest-sage/20">
-                                                <div style="width: ${pct}%;" class="h-full bg-forest-moss rounded-full transition-all duration-500"></div>
-                                            </div>
-                                        </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        </div>
-
-                        <!-- Recent Sims -->
-                        <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm space-y-4">
-                            <h3 class="font-serif text-xl font-bold text-forest-deep">Últimos Simulados</h3>
-                            <div class="space-y-3">
-                                ${state.simulados.length === 0 ? '<p class="text-xs text-forest-caramel italic">Nenhum simulado recente.</p>' : state.simulados.slice(-4).reverse().map(s => {
-                                    const pct = s.totalQ > 0 ? Math.round((s.acertos / s.totalQ) * 100) : 0;
-                                    return `
-                                        <div class="p-4 bg-forest-cream rounded-2xl border border-forest-sage/30 flex items-center justify-between">
-                                            <div>
-                                                <h4 class="font-bold text-xs text-forest-deep">${s.name}</h4>
-                                                <p class="text-[11px] text-forest-moss">${s.institution} • ${s.date ? new Date(s.date).toLocaleDateString('pt-BR') : 'Sem data'}</p>
-                                            </div>
-                                            <div class="text-right">
-                                                <span class="font-serif font-bold text-base text-forest-deep">${pct}%</span>
-                                                <p class="text-[10px] text-forest-caramel">${s.acertos}/${s.totalQ} acertos</p>
-                                            </div>
-                                        </div>
-                                    `;
-                                }).join('')}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-
-        // ==========================================
-        // 4. CADASTRO DE SIMULADOS (NOVO SIMULADO)
-        // ==========================================
-        function renderSimuladosTab() {
-            return `
-                <div class="space-y-6 animate-fadeIn max-w-3xl mx-auto">
-                    <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm">
-                        <div class="mb-6">
-                            <span class="text-xs uppercase tracking-widest text-forest-caramel font-semibold">Registro de Prova</span>
-                            <h2 class="font-serif text-2xl font-bold text-forest-deep mt-1">Cadastrar Novo Simulado</h2>
-                            <p class="text-xs text-forest-moss mt-1">Preencha os dados gerais e os resultados obtidos. O sistema calculará o aproveitamento automaticamente.</p>
-                        </div>
-
-                        <div class="space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Nome do Simulado</label>
-                                    <input type="text" id="sim_name" placeholder="Ex: 1º Simulado ENEM 2026" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Instituição / Banca</label>
-                                    <input type="text" id="sim_inst" placeholder="Ex: SAS / Bernoulli / Fuvest" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Data</label>
-                                    <input type="date" id="sim_date" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Total de Questões</label>
-                                    <input type="number" id="sim_total" value="90" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Tempo Utilizado</label>
-                                    <input type="text" id="sim_tempo" placeholder="Ex: 4h30" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Quantidade de Acertos</label>
-                                    <input type="number" id="sim_acertos" value="65" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Quantidade de Erros</label>
-                                    <input type="number" id="sim_erros" value="20" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Questões em Branco</label>
-                                    <input type="number" id="sim_branco" value="5" class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-forest-deep uppercase tracking-wider mb-1">Observações Pessoais</label>
-                                <textarea id="sim_obs" rows="2" placeholder="Notas sobre o nível de dificuldade, cansaço ou estratégia..." class="w-full px-4 py-3 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-sm focus:outline-none focus:border-forest-moss"></textarea>
-                            </div>
-
-                            <!-- Resultados por Disciplina (Resumo) -->
-                            <div class="pt-4 border-t border-forest-sage/20">
-                                <h3 class="font-serif text-lg font-bold text-forest-deep mb-2">Desempenho por Disciplina (Opcional)</h3>
-                                <p class="text-xs text-forest-moss mb-3">Informe os acertos por disciplina cadastrada no seu perfil.</p>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    ${state.profile.disciplinas.map(disc => `
-                                        <div class="bg-forest-cream p-3 rounded-xl border border-forest-sage/30 flex items-center justify-between">
-                                            <span class="text-xs font-semibold text-forest-deep">${disc}</span>
-                                            <div class="flex space-x-2">
-                                                <input type="number" placeholder="Acertos" id="disc_acertos_${disc}" class="w-16 px-2 py-1 bg-forest-ivory border border-forest-sage/40 rounded-lg text-xs text-center" title="Acertos">
-                                                <input type="number" placeholder="Total" id="disc_total_${disc}" class="w-16 px-2 py-1 bg-forest-ivory border border-forest-sage/40 rounded-lg text-xs text-center" title="Total de questões">
-                                            </div>
-                                        </div>
-                                    `).join('')}
-                                </div>
-                            </div>
-
-                            <button onclick="submitNewSimulado()" class="w-full mt-6 py-3.5 bg-forest-deep hover:bg-forest-moss text-forest-ivory font-semibold rounded-xl shadow transition flex items-center justify-center space-x-2 border border-forest-gold/30">
-                                <i class="fa-solid fa-floppy-disk text-forest-gold"></i>
-                                <span>Salvar Simulado e Atualizar Jardim</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function submitNewSimulado() {
-            const name = document.getElementById('sim_name').value.trim();
-            const institution = document.getElementById('sim_inst').value.trim();
-            const date = document.getElementById('sim_date').value;
-            const totalQ = parseInt(document.getElementById('sim_total').value) || 0;
-            const acertos = parseInt(document.getElementById('sim_acertos').value) || 0;
-            const erros = parseInt(document.getElementById('sim_erros').value) || 0;
-            const emBranco = parseInt(document.getElementById('sim_branco').value) || 0;
-            const tempo = document.getElementById('sim_tempo').value.trim();
-            const obs = document.getElementById('sim_obs').value.trim();
-
-            if (!name) {
-                showToast("Dê um nome para o simulado.", "error");
-                return;
-            }
-
-            if (acertos + erros + emBranco !== totalQ) {
-                if (!confirm("A soma de acertos, erros e branco é diferente do total de questões. Deseja salvar mesmo assim?")) {
-                    return;
-                }
-            }
-
-            // Gather disciplinas resumo
-            const disciplinasResumo = {};
-            state.profile.disciplinas.forEach(disc => {
-                const aVal = parseInt(document.getElementById(`disc_acertos_${disc}`).value) || 0;
-                const tVal = parseInt(document.getElementById(`disc_total_${disc}`).value) || 0;
-                if (tVal > 0) {
-                    disciplinasResumo[disc] = { acertos: aVal, total: tVal };
-                }
-            });
-
-            const newSim = {
-                id: 'sim_' + Date.now(),
-                name,
-                institution: institution || 'Geral',
-                date,
-                totalQ,
-                acertos,
-                erros,
-                emBranco,
-                tempo,
-                obs,
-                disciplinasResumo
-            };
-
-            state.simulados.push(newSim);
-            saveState();
-            state.activeTab = 'overview';
-            render();
-            showToast("Simulado registrado com sucesso!");
-        }
-
-
-        // ==========================================
-        // 5. CORREÇÃO INDIVIDUAL DE QUESTÕES
-        // ==========================================
-        function renderQuestionsTab() {
-            const selectedSimId = modalData || (state.simulados.length > 0 ? state.simulados[state.simulados.length - 1].id : null);
-            const currentSim = state.simulados.find(s => s.id === selectedSimId);
-
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                        <div>
-                            <span class="text-xs uppercase tracking-widest text-forest-caramel font-semibold">Active Recall</span>
-                            <h2 class="font-serif text-2xl font-bold text-forest-deep mt-1">Correção Individual de Questões</h2>
-                            <p class="text-xs text-forest-moss mt-1">Selecione o simulado e registre o desempenho e o motivo de erro questão por questão.</p>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-forest-deep mb-1">Simulado Ativo:</label>
-                            <select onchange="modalData = this.value; render();" class="px-4 py-2 bg-forest-cream border border-forest-sage/40 rounded-xl text-xs font-medium text-forest-deep focus:outline-none">
-                                ${state.simulados.length === 0 ? '<option>Nenhum simulado cadastrado</option>' : state.simulados.map(s => `
-                                    <option value="${s.id}" ${s.id === selectedSimId ? 'selected' : ''}>${s.name}</option>
-                                `).join('')}
+            for (let i = 1; i <= qtd; i++) {
+                container.innerHTML += `
+                    <div class="questao-box">
+                        <label>Q. ${i}</label>
+                        <div style="display:flex; gap:4px; justify-content:center;">
+                            <select id="resp_${i}" title="Sua resposta">
+                                <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="-">Branco</option>
+                            </select>
+                            <select id="gab_${i}" title="Gabarito correto" style="background:#e8f0e6;">
+                                <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
                             </select>
                         </div>
                     </div>
-
-                    ${!currentSim ? `
-                        <div class="bg-forest-ivory rounded-3xl p-12 text-center border border-forest-gold/30 shadow-sm">
-                            <i class="fa-solid fa-list-check text-4xl text-forest-moss mb-3"></i>
-                            <h3 class="font-serif text-xl font-bold text-forest-deep">Nenhum simulado disponível para correção.</h3>
-                            <p class="text-xs text-forest-caramel mt-1 mb-4">Cadastre um simulado na aba anterior para começar a corrigir as questões.</p>
-                            <button onclick="state.activeTab='simulados'; render();" class="px-5 py-2.5 bg-forest-deep text-forest-ivory text-xs font-semibold rounded-xl">Cadastrar simulado</button>
-                        </div>
-                    ` : `
-                        <!-- Add Question Form Card -->
-                        <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm space-y-4">
-                            <h3 class="font-serif text-lg font-bold text-forest-deep">Adicionar / Corrigir Questão</h3>
-                            
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase mb-1">Número da Questão</label>
-                                    <input type="number" id="q_num" value="1" class="w-full px-3 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-xs">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase mb-1">Disciplina</label>
-                                    <select id="q_disc" class="w-full px-3 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-xs">
-                                        ${state.profile.disciplinas.map(d => `<option value="${d}">${d}</option>`).join('')}
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase mb-1">Resultado</label>
-                                    <select id="q_status" class="w-full px-3 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-xs">
-                                        <option value="acertei">Acertei</option>
-                                        <option value="errei">Errei</option>
-                                        <option value="branco">Deixei em branco</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase mb-1">Conteúdo Específico</label>
-                                    <input type="text" id="q_conteudo" placeholder="Ex: Termodinâmica" class="w-full px-3 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-xs">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase mb-1">Dificuldade</label>
-                                    <select id="q_diff" class="w-full px-3 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-xs">
-                                        <option value="Fácil">Fácil</option>
-                                        <option value="Média" selected>Média</option>
-                                        <option value="Difícil">Difícil</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-forest-deep uppercase mb-1">Motivo do Erro (se errou)</label>
-                                    <select id="q_motivo" class="w-full px-3 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-xs">
-                                        <option value="Não sabia o conteúdo">Não sabia o conteúdo</option>
-                                        <option value="Esqueci o conteúdo">Esqueci o conteúdo</option>
-                                        <option value="Erro de interpretação">Erro de interpretação</option>
-                                        <option value="Erro de cálculo">Erro de cálculo</option>
-                                        <option value="Falta de atenção">Falta de atenção</option>
-                                        <option value="Chute">Chute</option>
-                                        <option value="Outro">Outro</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-forest-deep uppercase mb-1">O que eu preciso aprender com essa questão? (Anotação)</label>
-                                <textarea id="q_anotacao" rows="2" placeholder="Fórmulas, conceitos corrigidos ou pegadinhas..." class="w-full px-3 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-forest-deep text-xs"></textarea>
-                            </div>
-
-                            <button onclick="submitQuestionCorrection('${currentSim.id}')" class="px-6 py-3 bg-forest-deep hover:bg-forest-moss text-forest-ivory font-semibold text-xs rounded-xl shadow transition">
-                                Salvar Correção da Questão
-                            </button>
-                        </div>
-
-                        <!-- Questions Registered List -->
-                        <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm space-y-4">
-                            <h3 class="font-serif text-lg font-bold text-forest-deep">Questões Registradas para ${currentSim.name}</h3>
-                            <div class="space-y-3">
-                                ${state.questions.filter(q => q.simuladoId === currentSim.id).length === 0 ? '<p class="text-xs text-forest-caramel italic">Nenhuma questão detalhada registrada para este simulado ainda.</p>' : state.questions.filter(q => q.simuladoId === currentSim.id).map(q => `
-                                    <div class="p-4 bg-forest-cream rounded-2xl border border-forest-sage/30 flex items-center justify-between">
-                                        <div class="space-y-1">
-                                            <div class="flex items-center space-x-2">
-                                                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase ${q.status==='acertei'?'bg-forest-moss text-forest-ivory':q.status==='errei'?'bg-forest-terracotta text-forest-ivory':'bg-forest-sage text-forest-deep'}">${q.status}</span>
-                                                <span class="text-xs font-bold text-forest-deep">Questão #${q.num} (${q.disciplina})</span>
-                                                <span class="text-[11px] text-forest-moss">• ${q.conteudo || 'Sem conteúdo'}</span>
-                                            </div>
-                                            <p class="text-[11px] text-forest-deep italic"><b>Anotação:</b> ${q.anotacao || 'Nenhuma anotação'}</p>
-                                        </div>
-                                        <button onclick="deleteQuestion('${q.id}')" class="text-forest-caramel hover:text-forest-terracotta p-2"><i class="fa-solid fa-trash text-xs"></i></button>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    `}
-                </div>
-            `;
+                `;
+            }
         }
 
-        function submitQuestionCorrection(simuladoId) {
-            const num = parseInt(document.getElementById('q_num').value) || 1;
-            const disciplina = document.getElementById('q_disc').value;
-            const status = document.getElementById('q_status').value;
-            const conteudo = document.getElementById('q_conteudo').value.trim();
-            const dificuldade = document.getElementById('q_diff').value;
-            const motivoErro = document.getElementById('q_motivo').value;
-            const anotacao = document.getElementById('q_anotacao').value.trim();
+        function processarSimuladoComGabarito() {
+            const nome = document.getElementById('simNome').value.trim() || 'Simulado Geral';
+            const vestibular = document.getElementById('simVestibular').value;
+            const data = document.getElementById('simData').value || new Date().toISOString().split('T')[0];
+            const qtd = parseInt(document.getElementById('simQtd').value) || 10;
 
-            const newQ = {
-                id: 'q_' + Date.now(),
-                simuladoId,
-                num,
-                disciplina,
-                conteudo,
-                status,
-                dificuldade,
-                motivoErro: status === 'errei' ? motivoErro : null,
-                anotacao,
-                revisado: false,
-                date: new Date().toISOString()
+            let acertos = 0;
+            let erros = 0;
+            let questoesErradasLocal = [];
+
+            for (let i = 1; i <= qtd; i++) {
+                const minhaResp = document.getElementById(`resp_${i}`).value;
+                const gabResp = document.getElementById(`gab_${i}`).value;
+
+                if (minhaResp === gabResp) {
+                    acertos++;
+                } else {
+                    erros++;
+                    questoesErradasLocal.push({
+                        simulado: nome,
+                        questao: i,
+                        minhaResp,
+                        gabResp,
+                        motivo: 'Não especificado'
+                    });
+                }
+            }
+
+            const percentual = Number(((acertos / qtd) * 100).toFixed(1));
+
+            const novoSimulado = {
+                id: Date.now(),
+                nome,
+                vestibular,
+                data,
+                total: qtd,
+                acertos,
+                erros,
+                percentual
             };
 
-            state.questions.push(newQ);
-            saveState();
-            showToast("Questão registrada com sucesso!");
+            appData.simulados.push(novoSimulado);
+            questoesErradasLocal.forEach(e => appData.erros.push(e));
+
+            localStorage.setItem('growingUpDataV2', JSON.stringify(appData));
+            alert(`Simulado registrado com sucesso!\nAcertos: ${acertos}/${qtd} (${percentual}%)`);
+            mudarAba('visaoGeral', document.querySelectorAll('.nav-menu li')[0]);
         }
-
-        function deleteQuestion(id) {
-            state.questions = state.questions.filter(q => q.id !== id);
-            saveState();
-            showToast("Questão removida.");
-        }
-
-
-        // ==========================================
-        // 6. BANCO DE ERROS
-        // ==========================================
-        function renderErrorsTab() {
-            const errorsList = state.questions.filter(q => q.status === 'errei');
-
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm">
-                        <span class="text-xs uppercase tracking-widest text-forest-caramel font-semibold">Biblioteca Pessoal</span>
-                        <h2 class="font-serif text-2xl font-bold text-forest-deep mt-1">Banco de Erros</h2>
-                        <p class="text-xs text-forest-moss mt-1">Todas as questões incorretas são reunidas automaticamente aqui para active recall e revisão programada.</p>
-                    </div>
-
-                    ${errorsList.length === 0 ? `
-                        <div class="bg-forest-ivory rounded-3xl p-12 text-center border border-forest-gold/30 shadow-sm">
-                            <i class="fa-solid fa-book-skull text-4xl text-forest-moss mb-3"></i>
-                            <h3 class="font-serif text-xl font-bold text-forest-deep">Seu banco de erros está limpo!</h3>
-                            <p class="text-xs text-forest-caramel mt-1">Nenhum erro registrado nas correções individuais ainda.</p>
-                        </div>
-                    ` : `
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            ${errorsList.map(q => {
-                                const sim = state.simulados.find(s => s.id === q.simuladoId);
-                                return `
-                                    <div class="bg-forest-ivory rounded-3xl p-6 border ${q.revisado ? 'border-forest-moss/40' : 'border-forest-terracotta/40'} shadow-sm space-y-3 relative overflow-hidden">
-                                        <div class="flex items-start justify-between">
-                                            <div>
-                                                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase ${q.revisado ? 'bg-forest-moss text-forest-ivory' : 'bg-forest-terracotta text-forest-ivory'}">${q.revisado ? 'Revisado' : 'Pendente'}</span>
-                                                <h4 class="font-serif font-bold text-lg text-forest-deep mt-2">Questão #${q.num} • ${q.disciplina}</h4>
-                                                <p class="text-xs text-forest-moss">${sim ? sim.name : 'Simulado'} • Conteúdo: ${q.conteudo || 'Geral'}</p>
-                                            </div>
-                                            <button onclick="toggleErrorReview('${q.id}')" class="px-3 py-1.5 bg-forest-cream hover:bg-forest-sage/30 text-forest-deep text-xs font-semibold rounded-xl border border-forest-sage/40 transition">
-                                                ${q.revisado ? 'Marcar Pendente' : 'Marcar Revisado'}
-                                            </button>
-                                        </div>
-                                        <div class="bg-forest-cream p-3.5 rounded-2xl border border-forest-sage/30 text-xs space-y-1">
-                                            <p><b>Motivo do erro:</b> ${q.motivoErro}</p>
-                                            <p><b>Anotação:</b> ${q.anotacao || 'Sem anotações'}</p>
-                                        </div>
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    `}
-                </div>
-            `;
-        }
-
-        function toggleErrorReview(id) {
-            const q = state.questions.find(item => item.id === id);
-            if (q) {
-                q.revisado = !q.revisado;
-                saveState();
-                showToast(q.revisado ? "Questão marcada como revisada!" : "Questão marcada como pendente.");
-            }
-        }
-
-
-        // ==========================================
-        // 7. DESEMPENHO E ESTATÍSTICAS
-        // ==========================================
-        function renderPerformanceTab() {
-            let totalQAll = 0;
-            let totalAcertosAll = 0;
-            let totalErrosAll = 0;
-            let totalBrancoAll = 0;
-
-            state.simulados.forEach(s => {
-                totalQAll += s.totalQ;
-                totalAcertosAll += s.acertos;
-                totalErrosAll += s.erros;
-                totalBrancoAll += s.emBranco;
-            });
-
-            const mediaGeral = totalQAll > 0 ? Math.round((totalAcertosAll / totalQAll) * 100) : 0;
-
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm">
-                        <span class="text-xs uppercase tracking-widest text-forest-caramel font-semibold">Análise Avançada</span>
-                        <h2 class="font-serif text-2xl font-bold text-forest-deep mt-1">Desempenho e Estatísticas</h2>
-                        <p class="text-xs text-forest-moss mt-1">Diagnóstico completo calculado matematicamente a partir dos seus registros.</p>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                        <div class="bg-forest-ivory p-5 rounded-3xl border border-forest-gold/30 shadow-sm text-center">
-                            <span class="text-xs font-semibold uppercase text-forest-caramel">Total Questões</span>
-                            <p class="font-serif text-2xl font-bold text-forest-deep mt-1">${totalQAll}</p>
-                        </div>
-                        <div class="bg-forest-ivory p-5 rounded-3xl border border-forest-gold/30 shadow-sm text-center">
-                            <span class="text-xs font-semibold uppercase text-forest-caramel">Total Acertos</span>
-                            <p class="font-serif text-2xl font-bold text-forest-moss mt-1">${totalAcertosAll}</p>
-                        </div>
-                        <div class="bg-forest-ivory p-5 rounded-3xl border border-forest-gold/30 shadow-sm text-center">
-                            <span class="text-xs font-semibold uppercase text-forest-caramel">Total Erros</span>
-                            <p class="font-serif text-2xl font-bold text-forest-terracotta mt-1">${totalErrosAll}</p>
-                        </div>
-                        <div class="bg-forest-ivory p-5 rounded-3xl border border-forest-gold/30 shadow-sm text-center">
-                            <span class="text-xs font-semibold uppercase text-forest-caramel">% Geral</span>
-                            <p class="font-serif text-2xl font-bold text-forest-deep mt-1">${mediaGeral}%</p>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-
-        // ==========================================
-        // 8. CALENDÁRIO
-        // ==========================================
-        function renderCalendarTab() {
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm">
-                        <span class="text-xs uppercase tracking-widest text-forest-caramel font-semibold">Cronograma</span>
-                        <h2 class="font-serif text-2xl font-bold text-forest-deep mt-1">Calendário do Bosque</h2>
-                        <p class="text-xs text-forest-moss mt-1">Acompanhe os dias em que os simulados foram realizados.</p>
-                    </div>
-
-                    <div class="bg-forest-ivory rounded-3xl p-8 border border-forest-gold/30 shadow-sm space-y-4">
-                        <h3 class="font-serif text-xl font-bold text-forest-deep">Simulados Registrados por Data</h3>
-                        <div class="space-y-3">
-                            ${state.simulados.length === 0 ? '<p class="text-xs text-forest-caramel italic">Nenhuma prova com data registrada.</p>' : state.simulados.map(s => `
-                                <div class="p-4 bg-forest-cream rounded-2xl border border-forest-sage/30 flex items-center justify-between">
-                                    <div>
-                                        <h4 class="font-bold text-xs text-forest-deep">${s.name} (${s.institution})</h4>
-                                        <p class="text-[11px] text-forest-moss">Realizado em: ${s.date ? new Date(s.date).toLocaleDateString('pt-BR') : 'Data não informada'}</p>
-                                    </div>
-                                    <span class="font-serif font-bold text-sm text-forest-deep">${s.totalQ > 0 ? Math.round((s.acertos/s.totalQ)*100) : 0}% de acertos</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-
-        // ==========================================
-        // 9. METAS
-        // ==========================================
-        function renderGoalsTab() {
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                        <div>
-                            <span class="text-xs uppercase tracking-widest text-forest-caramel font-semibold">Objetivos</span>
-                            <h2 class="font-serif text-2xl font-bold text-forest-deep mt-1">Metas do Jardim</h2>
-                            <p class="text-xs text-forest-moss mt-1">Defina metas e acompanhe seu progresso rumo à aprovação.</p>
-                        </div>
-                        <button onclick="openModal('create_goal')" class="px-5 py-3 bg-forest-deep hover:bg-forest-moss text-forest-ivory font-semibold text-xs rounded-xl shadow transition flex items-center space-x-2 border border-forest-gold/30">
-                            <i class="fa-solid fa-plus text-forest-gold"></i>
-                            <span>Nova Meta</span>
-                        </button>
-                    </div>
-
-                    <div class="space-y-4">
-                        ${state.metas.length === 0 ? `
-                            <div class="bg-forest-ivory rounded-3xl p-12 text-center border border-forest-gold/30 shadow-sm">
-                                <i class="fa-solid fa-bullseye text-4xl text-forest-moss mb-3"></i>
-                                <h3 class="font-serif text-xl font-bold text-forest-deep">Nenhuma meta cadastrada.</h3>
-                                <p class="text-xs text-forest-caramel mt-1">Crie sua primeira meta acadêmica para o ${state.profile.exam}.</p>
-                            </div>
-                        ` : state.metas.map(m => `
-                            <div class="bg-forest-ivory rounded-3xl p-6 border border-forest-gold/30 shadow-sm space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <h3 class="font-serif font-bold text-lg text-forest-deep">${m.title}</h3>
-                                    <button onclick="deleteGoal('${m.id}')" class="text-forest-caramel hover:text-forest-terracotta text-xs"><i class="fa-solid fa-trash"></i></button>
-                                </div>
-                                <div class="w-full h-3 bg-forest-cream rounded-full overflow-hidden border border-forest-sage/20">
-                                    <div style="width: ${Math.min(m.current, 100)}%;" class="h-full bg-forest-moss rounded-full"></div>
-                                </div>
-                                <div class="flex justify-between text-[11px] font-semibold text-forest-moss">
-                                    <span>Progresso atual</span>
-                                    <span>${m.current}% / Meta: ${m.target}%</span>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-        }
-
-        function deleteGoal(id) {
-            state.metas = state.metas.filter(m => m.id !== id);
-            saveState();
-            showToast("Meta removida.");
-        }
-
-
-        // ==========================================
-        // 10. HISTÓRICO
-        // ==========================================
-        function renderHistoryTab() {
-            return `
-                <div class="space-y-6 animate-fadeIn">
-                    <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                        <div>
-                            <span class="text-xs uppercase tracking-widest text-forest-caramel font-semibold">Registros</span>
-                            <h2 class="font-serif text-2xl font-bold text-forest-deep mt-1">Histórico de Simulados</h2>
-                            <p class="text-xs text-forest-moss mt-1">Tabela completa de todas as provas realizadas.</p>
-                        </div>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="exportCSV()" class="px-4 py-2.5 bg-forest-moss text-forest-ivory font-semibold text-xs rounded-xl shadow transition">Exportar CSV</button>
-                            <button onclick="exportJSON()" class="px-4 py-2.5 bg-forest-deep text-forest-ivory font-semibold text-xs rounded-xl shadow transition">Backup JSON</button>
-                        </div>
-                    </div>
-
-                    <div class="bg-forest-ivory rounded-3xl p-6 border border-forest-gold/30 shadow-sm overflow-x-auto">
-                        <table class="w-full text-left text-xs">
-                            <thead>
-                                <tr class="border-b border-forest-sage/30 text-forest-deep uppercase tracking-wider font-semibold">
-                                    <th class="pb-3 px-3">Simulado</th>
-                                    <th class="pb-3 px-3">Instituição</th>
-                                    <th class="pb-3 px-3">Data</th>
-                                    <th class="pb-3 px-3">Questões</th>
-                                    <th class="pb-3 px-3">Acertos</th>
-                                    <th class="pb-3 px-3">Erros</th>
-                                    <th class="pb-3 px-3">Aproveitamento</th>
-                                    <th class="pb-3 px-3 text-right">Ações</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-forest-sage/20 text-forest-deep">
-                                ${state.simulados.length === 0 ? `<tr><td colspan="8" class="py-6 text-center text-forest-caramel italic">Nenhum simulado cadastrado no histórico.</td></tr>` : state.simulados.map(s => {
-                                    const pct = s.totalQ > 0 ? Math.round((s.acertos / s.totalQ) * 100) : 0;
-                                    return `
-                                        <tr class="hover:bg-forest-cream/50 transition">
-                                            <td class="py-3 px-3 font-bold">${s.name}</td>
-                                            <td class="py-3 px-3">${s.institution}</td>
-                                            <td class="py-3 px-3">${s.date ? new Date(s.date).toLocaleDateString('pt-BR') : '-'}</td>
-                                            <td class="py-3 px-3">${s.totalQ}</td>
-                                            <td class="py-3 px-3 text-forest-moss font-bold">${s.acertos}</td>
-                                            <td class="py-3 px-3 text-forest-terracotta font-bold">${s.erros}</td>
-                                            <td class="py-3 px-3 font-serif font-bold text-sm">${pct}%</td>
-                                            <td class="py-3 px-3 text-right">
-                                                <button onclick="deleteSimulado('${s.id}')" class="text-forest-caramel hover:text-forest-terracotta p-1"><i class="fa-solid fa-trash"></i></button>
-                                            </td>
-                                        </tr>
-                                    `;
-                                }).join('')}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            `;
-        }
-
-        function deleteSimulado(id) {
-            if (confirm("Deseja realmente excluir este simulado?")) {
-                state.simulados = state.simulados.filter(s => s.id !== id);
-                state.questions = state.questions.filter(q => q.simuladoId !== id);
-                saveState();
-                showToast("Simulado excluído.");
-            }
-        }
-
-
-        // ==========================================
-        // 11. CONFIGURAÇÕES
-        // ==========================================
-        function renderSettingsTab() {
-            return `
-                <div class="space-y-6 animate-fadeIn max-w-2xl mx-auto">
-                    <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm space-y-4">
-                        <h3 class="font-serif text-xl font-bold text-forest-deep">Configurações do Perfil</h3>
-                        <div class="space-y-3">
-                            <div>
-                                <label class="block text-xs font-semibold text-forest-deep mb-1">Nome</label>
-                                <input type="text" id="set_name" value="${state.profile.name}" class="w-full px-4 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-xs">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-forest-deep mb-1">Vestibular</label>
-                                <input type="text" id="set_exam" value="${state.profile.exam}" class="w-full px-4 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-xs">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-forest-deep mb-1">Curso pretendido</label>
-                                <input type="text" id="set_course" value="${state.profile.course}" class="w-full px-4 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-xs">
-                            </div>
-                            <button onclick="saveProfileSettings()" class="px-6 py-2.5 bg-forest-deep text-forest-ivory font-semibold text-xs rounded-xl shadow transition">Salvar Alterações</button>
-                        </div>
-                    </div>
-
-                    <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 border border-forest-gold/30 shadow-sm space-y-4">
-                        <h3 class="font-serif text-xl font-bold text-forest-deep">Gerenciamento de Dados e Backup</h3>
-                        <div class="flex flex-wrap gap-3">
-                            <button onclick="exportJSON()" class="px-5 py-2.5 bg-forest-moss text-forest-ivory font-semibold text-xs rounded-xl shadow transition">Exportar Backup JSON</button>
-                            <label class="px-5 py-2.5 bg-forest-cream hover:bg-forest-sage/30 text-forest-deep font-semibold text-xs rounded-xl border border-forest-sage/40 transition cursor-pointer">
-                                Importar Backup JSON
-                                <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
-                            </label>
-                            <button onclick="resetAccountData()" class="px-5 py-2.5 bg-forest-terracotta text-forest-ivory font-semibold text-xs rounded-xl shadow transition">Apagar Todos os Dados</button>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function saveProfileSettings() {
-            state.profile.name = document.getElementById('set_name').value.trim();
-            state.profile.exam = document.getElementById('set_exam').value.trim();
-            state.profile.course = document.getElementById('set_course').value.trim();
-            saveState();
-            showToast("Configurações salvas com sucesso!");
-        }
-
-
-        // ==========================================
-        // MODALS RENDER & HANDLERS
-        // ==========================================
-        function renderModalContent() {
-            return `
-                <div class="fixed inset-0 z-50 flex items-center justify-center bg-forest-deep/60 backdrop-blur-sm p-4">
-                    <div class="bg-forest-ivory rounded-3xl p-6 sm:p-8 max-w-md w-full border border-forest-gold/40 shadow-2xl relative">
-                        <button onclick="closeModal()" class="absolute top-5 right-5 text-forest-caramel hover:text-forest-deep">
-                            <i class="fa-solid fa-xmark text-lg"></i>
-                        </button>
-                        ${getModalInnerHtml()}
-                    </div>
-                </div>
-            `;
-        }
-
-        function getModalInnerHtml() {
-            switch (currentModal) {
-                case 'mobile_menu':
-                    return `
-                        <div class="space-y-3">
-                            <h3 class="font-serif text-xl font-bold text-forest-deep mb-4">Navegação do Bosque</h3>
-                            <div class="space-y-1">
-                                ${navItems.map(item => `
-                                    <button onclick="state.activeTab = '${item.id}'; closeModal();" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium ${state.activeTab === item.id ? 'bg-forest-moss text-forest-ivory font-semibold' : 'text-forest-deep hover:bg-forest-cream'}">
-                                        <i class="fa-solid ${item.icon} w-5 text-center text-forest-gold"></i>
-                                        <span>${item.label}</span>
-                                    </button>
-                                `).join('')}
-                            </div>
-                        </div>
-                    `;
-
-                case 'create_goal':
-                    return `
-                        <div class="space-y-4">
-                            <h3 class="font-serif text-xl font-bold text-forest-deep">Nova Meta Acadêmica</h3>
-                            <div>
-                                <label class="block text-xs font-semibold text-forest-deep uppercase mb-1">Título da Meta</label>
-                                <input type="text" id="m_goal_title" placeholder="Ex: Alcançar 85% em Matemática" class="w-full px-4 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-xs">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-forest-deep uppercase mb-1">Meta Desejada (%)</label>
-                                <input type="number" id="m_goal_target" value="85" class="w-full px-4 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-xs">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-forest-deep uppercase mb-1">Progresso Atual (%)</label>
-                                <input type="number" id="m_goal_current" value="40" class="w-full px-4 py-2.5 rounded-xl border border-forest-sage/40 bg-forest-cream text-xs">
-                            </div>
-                            <button onclick="submitCreateGoal()" class="w-full py-3 bg-forest-deep text-forest-ivory font-semibold text-xs rounded-xl shadow transition">Salvar Meta</button>
-                        </div>
-                    `;
-
-                default:
-                    return `<p>Modal não encontrado.</p>`;
-            }
-        }
-
-        function submitCreateGoal() {
-            const title = document.getElementById('m_goal_title').value.trim();
-            const target = parseInt(document.getElementById('m_goal_target').value) || 100;
-            const current = parseInt(document.getElementById('m_goal_current').value) || 0;
-
-            if (!title) {
-                showToast("Digite o título da meta.", "error");
-                return;
-            }
-
-            state.metas.push({
-                id: 'goal_' + Date.now(),
-                title,
-                target,
-                current,
-                completed: current >= target
-            });
-            closeModal();
-            saveState();
-            showToast("Meta criada com sucesso!");
-        }
-
-        // Initialize application on window load
-        window.onload = function() {
-            render();
-        };
     </script>
 </body>
 </html>
